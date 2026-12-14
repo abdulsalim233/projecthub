@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Support Report {{ complaint.pk }}{% endblock %}
+{% block content %}
+<div class="container py-4" style="max-width: 900px;">
+    <a href="{% url 'complaint_list' %}" class="text-decoration-none"><i class="fas fa-arrow-left me-2"></i>My reports</a>
+    <div class="card border-0 shadow-sm mt-3">
+        <div class="card-body p-4 p-md-5">
+            <div class="d-flex flex-wrap justify-content-between gap-3">
+                <div>
+                    <p class="text-muted mb-1">{{ complaint.get_category_display }} report #{{ complaint.pk }}</p>
+                    <h1 class="h3">{{ complaint.subject }}</h1>
+                </div>
+                <span class="badge align-self-start {% if complaint.status == 'resolved' %}bg-success{% elif complaint.status == 'in_review' %}bg-primary{% else %}bg-secondary{% endif %}">{{ complaint.get_status_display }}</span>
+            </div>
+            <p class="text-muted">Submitted {{ complaint.created_at|date:"M j, Y H:i" }}{% if complaint.updated_at != complaint.created_at %} · Updated {{ complaint.updated_at|date:"M j, Y H:i" }}{% endif %}</p>
+            {% if complaint.payment %}<p><strong>Payment reference:</strong> {{ complaint.payment.transaction_id }}</p>{% endif %}
+            {% if complaint.project %}<p><strong>Project:</strong> {{ complaint.project.name }}</p>{% endif %}
+            <h2 class="h6 mt-4">Your report</h2>
+            <div class="p-3 bg-light rounded" style="white-space: pre-wrap;">{{ complaint.description }}</div>
+
+            {% if complaint.attachments.all %}
+            <h2 class="h6 mt-4">Attachments</h2>
+            <ul class="list-group">
+                {% for attachment in complaint.attachments.all %}
+                <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+                    <span class="text-break">{{ attachment.original_name }}</span>
+                    <a class="btn btn-sm btn-outline-primary flex-shrink-0" href="{% url 'complaint_attachment_download' attachment.pk %}">Download</a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% if complaint.admin_response %}
+            <div class="alert alert-info mt-4 mb-0">
+                <h2 class="h6">Support response</h2>
+                <div style="white-space: pre-wrap;">{{ complaint.admin_response }}</div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Payment receipt {{ receipt_number }}</title>
+    <style>
+        @page { size: A4; margin: 34pt 38pt 42pt 38pt; }
+        body { color: #243c39; font-family: Helvetica, Arial, sans-serif; font-size: 9.5pt; line-height: 1.45; }
+        table { width: 100%; border-collapse: collapse; }
+        .brand { padding: 17pt 19pt; color: #ffffff; background-color: #173b3a; }
+        .brand-name { color: #ffffff; font-size: 16pt; font-weight: bold; letter-spacing: .5pt; }
+        .brand-note { color: #cfe1db; font-size: 8pt; }
+        .receipt-title { color: #ffffff; font-size: 13pt; font-weight: bold; text-align: right; }
+        .receipt-number { color: #d5e8df; font-size: 8pt; text-align: right; }
+        .confirmed { padding: 15pt 0 8pt; color: #26756f; font-size: 9pt; font-weight: bold; }
+        .intro { margin: 0 0 15pt; color: #60746f; font-size: 9pt; }
+        .amount-panel { margin: 0 0 18pt; border: 1px solid #d6e7de; background-color: #eef6f1; }
+        .amount-label { padding: 11pt 13pt 0; color: #5c756e; font-size: 8pt; }
+        .amount-value { padding: 2pt 13pt 11pt; color: #173b3a; font-size: 23pt; font-weight: bold; }
+        .section-title { padding: 9pt 0 6pt; border-bottom: 1px solid #dfe8e1; color: #173b3a; font-size: 10pt; font-weight: bold; }
+        .detail-table { margin-bottom: 12pt; }
+        .detail-table td { padding: 7pt 8pt; border-bottom: 1px solid #edf1ed; vertical-align: top; }
+        .detail-label { width: 31%; color: #71827d; font-size: 8pt; }
+        .detail-value { color: #243c39; font-size: 9pt; }
+        .people-table { margin: 0 0 13pt; }
+        .people-table td { width: 50%; padding: 10pt 11pt; border: 1px solid #e1e9e2; vertical-align: top; }
+        .people-label { margin-bottom: 4pt; color: #71827d; font-size: 7.5pt; font-weight: bold; text-transform: uppercase; }
+        .people-value { color: #243c39; font-size: 8.5pt; }
+        .verification { margin-top: 5pt; padding: 11pt 12pt; border: 1px solid #dfe8e1; background-color: #fafbf8; }
+        .verification-title { margin: 0 0 4pt; color: #173b3a; font-size: 9pt; font-weight: bold; }
+        .verification-copy { margin: 0 0 6pt; color: #61746e; font-size: 8pt; }
+        .verification-code { color: #173b3a; font-family: Courier, monospace; font-size: 8.5pt; font-weight: bold; }
+        .verification-link { color: #26756f; font-size: 8pt; text-decoration: underline; }
+        .footer { margin-top: 15pt; padding-top: 8pt; border-top: 1px solid #dfe8e1; color: #788780; font-size: 7.5pt; }
+        .footer-right { text-align: right; }
+    </style>
+</head>
+
+<body>
+    <table>
+        <tr>
+            <td class="brand" width="56%">
+                <div class="brand-name">PROJECTHUB</div>
+                <div class="brand-note">Project marketplace</div>
+            </td>
+            <td class="brand" width="44%">
+                <div class="receipt-title">PAYMENT RECEIPT</div>
+                <div class="receipt-number">{{ receipt_number }}</div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="confirmed">&#10003;&nbsp; PAYMENT CONFIRMED</div>
+    <p class="intro">This document records a completed payment on ProjectHub.</p>
+
+    <table class="amount-panel">
+        <tr><td class="amount-label">TOTAL PAID</td></tr>
+        <tr><td class="amount-value">GHS {{ payment.amount }}</td></tr>
+    </table>
+
+    <div class="section-title">Transaction details</div>
+    <table class="detail-table">
+        <tr><td class="detail-label">Project</td><td class="detail-value">{{ payment.project.name }}</td></tr>
+        <tr><td class="detail-label">Transaction reference</td><td class="detail-value">{{ payment.transaction_id }}</td></tr>
+        <tr><td class="detail-label">Payment date</td><td class="detail-value">{{ payment.payment_date|date:"M j, Y, g:i A" }}</td></tr>
+        <tr><td class="detail-label">Receipt generated</td><td class="detail-value">{{ generated_at|date:"M j, Y, g:i A" }}</td></tr>
+    </table>
+
+    <div class="section-title">Payment parties</div>
+    <table class="people-table">
+        <tr>
+            <td>
+                <div class="people-label">Student</div>
+                <div class="people-value">{{ payment.bought_by.username }}<br>{{ payment.bought_by.email }}</div>
+            </td>
+            <td>
+                <div class="people-label">Project owner</div>
+                <div class="people-value">{{ payment.project.uploaded_by.username }}<br>{{ payment.project.uploaded_by.phone|default:"Contact not provided" }}<br>{{ payment.project.uploaded_by.email|default:"Contact not provided" }}</div>
+            </td>
+        </tr>
+    </table>
+
+    <table class="verification">
+        <tr><td>
+            <p class="verification-title">Verify this receipt</p>
+            <p class="verification-copy">Use the secure ProjectHub verification page to compare this receipt with the recorded payment.</p>
+            <a class="verification-link" href="{{ verification_url }}">Open the secure verification page</a><br>
+            <span class="verification-code">Verification code: {{ verification_code }}</span>
+        </td></tr>
+    </table>
+
+    <table class="footer">
+        <tr>
+            <td class="footer-right">ProjectHub<br>Payment record</td>
+        </tr>
+    </table>
+</body>
+</html>

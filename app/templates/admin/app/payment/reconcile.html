@@ -1,0 +1,37 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h1>Reconcile pending payments</h1>
+<p>This checks unresolved attempts with Paystack. Only payments Paystack confirms will be marked paid and fulfilled.</p>
+<p><strong>{{ candidate_count }}</strong> eligible attempt(s) are at least 10 minutes old. This run will process at most {{ max_per_run }} oldest attempts.</p>
+<form method="post">
+    {% csrf_token %}
+    <div class="submit-row">
+        <button type="submit" class="default">Run reconciliation</button>
+        <a href="{% url 'admin:app_payment_changelist' %}" class="button cancel-link">Cancel</a>
+    </div>
+</form>
+
+<h2>Recent runs</h2>
+{% if recent_runs %}
+<table>
+    <thead>
+        <tr><th>Run</th><th>Status</th><th>Requested by</th><th>Created</th><th>Finished</th><th>Summary</th></tr>
+    </thead>
+    <tbody>
+        {% for run in recent_runs %}
+        <tr>
+            <td>#{{ run.pk }}</td>
+            <td>{{ run.get_status_display }}</td>
+            <td>{{ run.requested_by|default:"Former user" }}</td>
+            <td>{{ run.created_at|date:"Y-m-d H:i:s" }}</td>
+            <td>{{ run.finished_at|date:"Y-m-d H:i:s"|default:"—" }}</td>
+            <td>{{ run.summary|default:"Waiting for worker…" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No reconciliation runs yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Submit a Support Report{% endblock %}
+{% block content %}
+<div class="container py-4" style="max-width: 850px;">
+    <a href="{% url 'complaint_list' %}" class="text-decoration-none"><i class="fas fa-arrow-left me-2"></i>My reports</a>
+    <div class="card border-0 shadow-sm mt-3">
+        <div class="card-body p-4 p-md-5">
+            <h1 class="h3">Submit a support report</h1>
+            <p class="text-muted mb-4">Choose Payments or Projects and describe the issue. Only you and the support administrator can see your report and attachments.</p>
+            <form method="post" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+                {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+                {% for field in form %}
+                <div class="mb-3" {% if field.name == 'payment_reference' %}data-reference-for="payment"{% elif field.name == 'project_reference' %}data-reference-for="project"{% endif %}>
+                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                    {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+                </div>
+                {% endfor %}
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane me-2"></i>Send report</button>
+                    <a href="{% url 'complaint_list' %}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const category = document.getElementById("id_category");
+    const updateReferences = () => {
+        document.querySelectorAll("[data-reference-for]").forEach((field) => {
+            field.hidden = field.dataset.referenceFor !== category.value;
+        });
+    };
+    category.addEventListener("change", updateReferences);
+    updateReferences();
+});
+</script>
+{% endblock %}

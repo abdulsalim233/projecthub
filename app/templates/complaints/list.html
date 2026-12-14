@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}My Support Reports{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="h3 mb-1">My Support Reports</h1>
+            <p class="text-muted mb-0">Follow up on payment and project complaints you submitted.</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'complaint_submit' %}"><i class="fas fa-plus me-2"></i>New report</a>
+    </div>
+
+    {% if complaints %}
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light"><tr><th>Report</th><th>Type</th><th>Status</th><th>Submitted</th><th></th></tr></thead>
+                <tbody>
+                    {% for complaint in complaints %}
+                    <tr>
+                        <td>{{ complaint.subject }}</td>
+                        <td>{{ complaint.get_category_display }}</td>
+                        <td><span class="badge {% if complaint.status == 'resolved' %}bg-success{% elif complaint.status == 'in_review' %}bg-primary{% else %}bg-secondary{% endif %}">{{ complaint.get_status_display }}</span></td>
+                        <td>{{ complaint.created_at|date:"M j, Y H:i" }}</td>
+                        <td><a href="{% url 'complaint_detail' complaint.pk %}" class="btn btn-sm btn-outline-primary">View</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% include 'includes/pagination.html' %}
+    {% else %}
+    <div class="card border-0 shadow-sm text-center p-5">
+        <i class="fas fa-life-ring fa-3x text-primary mb-3"></i>
+        <h2 class="h5">No support reports yet</h2>
+        <p class="text-muted">If you have an issue with a payment or project, send us a report.</p>
+        <a class="btn btn-primary mx-auto" href="{% url 'complaint_submit' %}">Submit a report</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

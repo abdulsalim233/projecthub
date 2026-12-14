@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Project support progress{% endblock %}
+
+{% block content %}
+<main class="container py-4">
+    <h1 class="h3 mb-2">Project support progress</h1>
+    <p class="text-muted mb-4">Your purchases and the projects you own are listed separately. Each purchase has its own progress record.</p>
+
+    <section class="mb-5">
+        <h2 class="h4">Projects I bought</h2>
+        <p class="text-muted">Track support for projects you purchased as a student.</p>
+        {% for record in bought_records %}
+            {% include 'includes/purchase_support_card.html' with is_buyer=True %}
+        {% empty %}
+            <div class="alert alert-light border">You have not bought any projects with support progress yet.</div>
+        {% endfor %}
+        {% with page_obj=bought_records page_range=bought_page_range pagination_parameter='bought_page' %}
+            {% include 'includes/pagination.html' %}
+        {% endwith %}
+    </section>
+
+    <section>
+        <h2 class="h4">Projects I own</h2>
+        <p class="text-muted">Track support for students who purchased your projects.</p>
+        {% for record in owned_records %}
+            {% include 'includes/purchase_support_card.html' with is_buyer=False %}
+        {% empty %}
+            <div class="alert alert-light border">No students have purchased your projects yet.</div>
+        {% endfor %}
+        {% with page_obj=owned_records page_range=owned_page_range pagination_parameter='owned_page' %}
+            {% include 'includes/pagination.html' %}
+        {% endwith %}
+    </section>
+</main>
+{% endblock %}

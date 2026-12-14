@@ -1,0 +1,68 @@
+.google-signin-form {
+    width: 100%;
+    margin: 0 0 18px;
+}
+
+
+.google-signin-button {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 24px;
+    align-items: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    border-radius: 10px;
+    background: #ffffff;
+    color: #202124;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.12);
+    font-family: Poppins, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.1px;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.15s ease;
+}
+
+.google-signin-button img {
+    width: 250px;
+    height: 20px;
+ 
+}
+
+.google-signin-button span {
+    grid-column: 2;
+    min-width: 0;
+    text-align: center;
+}
+
+.google-signin-button:hover {
+    border-color: rgba(38, 117, 111, 0.55);
+    background: #f8fbfb;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
+    transform: translateY(-1px);
+}
+
+.google-signin-button:active {
+    background: #edf4f3;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    transform: translateY(0);
+}
+
+.google-signin-button:focus-visible {
+    outline: 3px solid #26756f;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .google-signin-button {
+        min-height: 48px;
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+}

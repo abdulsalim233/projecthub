@@ -1,0 +1,67 @@
+<article class="card shadow-sm mb-3">
+    <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between gap-2">
+            <div>
+                <h3 class="h5 mb-1">{{ record.payment.project.name }}</h3>
+                {% if is_buyer %}
+                <p class="text-muted mb-2">Project owner: {{ record.payment.project.uploaded_by.username }}</p>
+                {% else %}
+                <p class="text-muted mb-2">Student: {{ record.payment.bought_by.username }}</p>
+                {% endif %}
+            </div>
+            <small class="text-muted">Purchased {{ record.payment.payment_date|date:"M j, Y" }}</small>
+        </div>
+
+        <div class="row g-3 my-2">
+            <div class="col-md-4"><div class="border rounded p-3 h-100">
+                <strong>Initial 50%</strong><br>
+                {% if record.initial_50_delivered_at %}<span class="text-success">Recorded as delivered {{ record.initial_50_delivered_at|date:"M j, Y" }}</span>
+                {% else %}<span class="text-muted">Awaiting platform update</span>{% endif %}
+            </div></div>
+            <div class="col-md-4"><div class="border rounded p-3 h-100">
+                <strong>Student confirmation</strong><br>
+                {% if record.buyer_support_completed_at %}<span class="text-success">Support completion confirmed</span>
+                {% else %}<span class="text-muted">Confirmation pending</span>{% endif %}
+            </div></div>
+            <div class="col-md-4"><div class="border rounded p-3 h-100">
+                <strong>Project owner confirmation</strong><br>
+                {% if record.owner_support_completed_at %}<span class="text-success">Support completion confirmed</span>
+                {% else %}<span class="text-muted">Confirmation pending</span>{% endif %}
+            </div></div>
+        </div>
+
+        {% if record.issue_reported_by %}
+        <div class="alert alert-warning mb-3">
+            <strong>Platform review requested</strong> {% if record.issue_reported_by == 'buyer' %}by the student{% else %}by the project owner{% endif %}.
+            <div>{{ record.issue_description|linebreaksbr }}</div>
+        </div>
+        {% elif record.final_35_released_at %}
+        <div class="alert alert-success mb-3">The final 35% is recorded as released.</div>
+        {% elif record.final_35_ready %}
+        <div class="alert alert-info mb-3">Both parties confirmed support completion. The final 35% is ready for the platform team to process.</div>
+        {% else %}
+        <div class="alert alert-secondary mb-3">The final 35% remains on hold until the initial 50% is recorded as delivered and both parties confirm support completion.</div>
+        {% endif %}
+
+        {% if not record.issue_reported_by and not record.final_35_released_at %}
+        <div class="d-flex flex-wrap gap-2 align-items-start">
+            {% if is_buyer and not record.buyer_support_completed_at or not is_buyer and not record.owner_support_completed_at %}
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="payment_id" value="{{ record.payment_id }}">
+                <input type="hidden" name="action" value="confirm_support">
+                <button class="btn btn-primary" type="submit">Confirm support is complete</button>
+            </form>
+            {% endif %}
+            <form method="post" class="d-flex flex-wrap gap-2">
+                {% csrf_token %}
+                <input type="hidden" name="payment_id" value="{{ record.payment_id }}">
+                <input type="hidden" name="action" value="report_issue">
+                <label class="visually-hidden" for="issue-{{ record.payment_id }}">Describe the issue</label>
+                <input class="form-control" id="issue-{{ record.payment_id }}" name="issue_description" maxlength="5000" placeholder="Describe an issue for platform review" required>
+                <button class="btn btn-outline-secondary" type="submit">Report an issue</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</article>

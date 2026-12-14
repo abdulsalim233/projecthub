@@ -1,0 +1,704 @@
+{% extends 'base.html' %}
+
+{%block title%}Projects{%endblock%}
+
+{% block content %}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+        --primary: #26756F;
+        --primary-dark: #1D625D;
+        --secondary: #BCDDDC;
+        --accent: #BCDDDC;
+        --text: #243536;
+        --text-light: #5F7776;
+        --bg: #F5FAFA;
+        --card-bg: #FFFFFF;
+        --border: #D7E7E6;
+        --shadow: rgba(0, 0, 0, 0.05);
+        --shadow-hover: rgba(0, 0, 0, 0.1);
+    }
+
+    .dark-mode {
+        --primary: #26756F;
+        --primary-dark: #1D625D;
+        --secondary: #1D625D;
+        --accent: #BCDDDC;
+        --text: #f8f9fa;
+        --text-light: #adb5bd;
+        --bg: #121212;
+        --card-bg: #1e1e1e;
+        --border: #2d2d2d;
+        --shadow: rgba(0, 0, 0, 0.2);
+        --shadow-hover: rgba(0, 0, 0, 0.3);
+    }
+
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        margin-bottom: 30px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    .tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+        justify-content: center;
+    }
+
+
+    .tab {
+        padding: 12px 24px;
+        background: var(--card-bg);
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 500;
+        box-shadow: 0 2px 5px var(--shadow);
+        transition: all 0.3s ease;
+        color: var(--text);
+    }
+
+    .tab.active {
+        background: var(--primary);
+        color: white;
+    }
+
+    .tab:hover:not(.active) {
+        background: rgba(67, 97, 238, 0.1);
+    }
+
+    .content-section {
+        display: none;
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 5px 15px var(--shadow);
+        margin-bottom: 30px;
+    }
+
+    .content-section.active {
+        display: block;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .form-container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 40px;
+        width: 100%;
+        max-width: 600px;
+    }
+
+    h2 i {
+        color: #4a6ee0;
+    }
+
+    h3 {
+        font-size: 18px;
+        margin: 15px 0 10px;
+        color: var(--primary);
+    }
+
+    .filter-item {
+        background: rgba(67, 97, 238, 0.1);
+        padding: 8px 16px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: var(--text);
+    }
+
+    .filter-item.active {
+        background: var(--primary);
+        color: white;
+    }
+
+    .filter-item:hover:not(.active) {
+        background: rgba(67, 97, 238, 0.2);
+    }
+
+    .rating {
+        background: #ffd166;
+        color: #333;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .project-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    .project-card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 10px var(--shadow);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid var(--border);
+    }
+
+    .project-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px var(--shadow-hover);
+    }
+
+    .project-image {
+        height: 160px;
+        overflow: hidden;
+        background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 48px;
+    }
+
+    .project-content {
+        padding: 20px;
+    }
+
+    .project-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: var(--primary-dark);
+    }
+
+    .project-description {
+        color: var(--text-light);
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .project-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .project-price {
+        font-weight: 600;
+        color: var(--primary-dark);
+    }
+
+    .btn {
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+        background: var(--primary);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: var(--primary-dark);
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: var(--primary-dark);
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background-color: #f9f9f9;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #4a6ee0;
+        box-shadow: 0 0 0 3px rgba(74, 110, 224, 0.1);
+        background-color: white;
+    }
+
+
+    input,
+    textarea,
+    select {
+        width: 100%;
+        padding: 12px 15px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--card-bg);
+        color: var(--text);
+        font-size: 14px;
+    }
+
+    textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .checkbox-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 10px;
+    }
+
+    .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #4a6ee0;
+    }
+
+    .submit-btn {
+        background: var(--primary);
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.3s ease;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(74, 110, 224, 0.3);
+    }
+
+    .required::after {
+        content: " *";
+        color: #e74c3c;
+    }
+
+    .form-note {
+        text-align: center;
+        margin-top: 20px;
+        color: #777;
+        font-size: 14px;
+    }
+
+
+    .category {
+        font-size: 0.75rem;
+        line-height: 1rem;
+        border-radius: 9999px;
+        align-items: center;
+        padding: 4px 10px;
+        background-color: var(--primary);
+        display: inline-flex;
+        color: white;
+        margin-bottom: 10px;
+    }
+
+    .submit-btn:hover {
+        background: var(--primary-dark);
+    }
+
+    @media (max-width: 768px) {
+        .project-list {
+            grid-template-columns: 1fr;
+        }
+
+        .form-container {
+            padding: 25px;
+        }
+
+        .checkbox-group {
+            flex-direction: column;
+            gap: 10px;
+        }
+    }
+
+    /* Project catalogue */
+    :root {
+        --primary: #26756F;
+        --primary-dark: #1D625D;
+        --secondary: #BCDDDC;
+        --accent: #BCDDDC;
+        --text: #243536;
+        --text-light: #5F7776;
+        --bg: #F5FAFA;
+        --card-bg: #FFFFFF;
+        --border: #D7E7E6;
+        --shadow: rgba(36, 53, 54, 0.055);
+        --shadow-hover: rgba(36, 53, 54, 0.1);
+    }
+
+    .dark-mode {
+        --primary: #26756F;
+        --primary-dark: #1D625D;
+        --secondary: #1D625D;
+        --accent: #BCDDDC;
+        --text: #F8F9FA;
+        --text-light: #ADB5BD;
+        --bg: #182321;
+        --card-bg: #202c29;
+        --border: #354541;
+        --shadow: rgba(0, 0, 0, 0.18);
+        --shadow-hover: rgba(0, 0, 0, 0.28);
+    }
+
+    body { background: var(--bg); color: var(--text); }
+    .projects-home { padding: 18px 0 36px; }
+
+    .catalogue-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(220px, .65fr);
+        align-items: center;
+        gap: clamp(28px, 6vw, 80px);
+        margin-bottom: 34px;
+        padding: clamp(28px, 5vw, 58px);
+        border: 1px solid #e7e7dc;
+        border-radius: 18px;
+        background: linear-gradient(115deg, #fbf8ef 0%, #f0f6f0 100%);
+    }
+
+    .hero-copy { max-width: 720px; }
+    .hero-kicker { margin: 0 0 15px; color: #a45e43; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .catalogue-hero h1 { margin: 0 0 14px; color: #173b3a; font-size: clamp(2.1rem, 4.5vw, 3.6rem); font-weight: 600; letter-spacing: -.055em; line-height: 1.08; }
+    .catalogue-hero .hero-description { max-width: 620px; margin: 0; color: #58716d; font-size: 1rem; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+    .hero-action { min-height: 46px; padding: 0 17px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid transparent; border-radius: 8px; font-size: .9rem; font-weight: 600; text-decoration: none; transition: background-color .18s ease, border-color .18s ease; }
+    .hero-action-primary { color: #fff; background: #26756f; }
+    .hero-action-primary:hover { color: #fff; background: #1d625d; }
+    .hero-action-secondary { color: #1d625d; border-color: #c7d8ce; background: rgba(255,255,255,.62); }
+    .hero-action-secondary:hover { color: #173b3a; border-color: #98bcb0; background: #fff; }
+
+    .hero-note { padding: 19px 0 19px 22px; border-left: 1px solid #cbded3; }
+    .hero-note__label { margin: 0 0 8px; color: #a45e43; font-size: .7rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .hero-note p:last-child { margin: 0; color: #405c57; font-size: .88rem; line-height: 1.75; }
+
+    .tabs { justify-content: flex-start; gap: 8px; margin: 0 0 16px; }
+    .tab {
+        padding: 10px 15px; border: 1px solid var(--border); border-radius: 8px;
+        background: var(--card-bg); box-shadow: none; color: var(--text-light);
+        font-size: .92rem; font-weight: 600;
+    }
+    .tab.active { color: #fff; border-color: var(--primary); background: var(--primary); }
+    .tab:hover:not(.active) { color: var(--primary-dark); background: #edf5f0; }
+    .content-section { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); box-shadow: 0 5px 18px var(--shadow); }
+    .content-section h2 { justify-content: flex-start; margin: 0 0 22px; color: var(--text); font-size: 1.45rem; letter-spacing: -.025em; }
+    .content-section h2 i { color: var(--primary); }
+    .catalogue-toolbar { display: flex; align-items: end; flex-wrap: wrap; gap: 12px 16px; margin: 0 0 24px; }
+    .catalogue-filter { width: min(100%, 280px); }
+    .catalogue-filter label { display: block; margin-bottom: 6px; color: var(--text-light); font-size: .78rem; font-weight: 600; }
+    .catalogue-filter select, #custom select, #custom input, #custom textarea { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card-bg); color: var(--text); }
+    #custom textarea { min-height: 125px; }
+    .catalogue-clear { padding: 10px 2px; color: var(--text-light); font-size: .84rem; text-decoration: underline; text-underline-offset: 3px; }
+    .catalogue-clear:hover { color: var(--primary-dark); }
+    .catalogue-count { margin-left: auto; color: var(--text-light); font-size: .82rem; }
+    .project-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr)); align-items: stretch; gap: 17px; }
+    .project-card { display: flex; flex-direction: column; min-width: 0; border-radius: 12px; background: var(--card-bg); box-shadow: 0 3px 12px var(--shadow); }
+    .project-card:hover { transform: translateY(-3px); box-shadow: 0 9px 22px var(--shadow-hover); }
+    .project-image { position: relative; height: auto; aspect-ratio: 16 / 9; background: #e9f1ec; color: #26756f; font-size: 35px; }
+    .project-image img { width: 100%; height: 100%; object-fit: cover; }
+    .project-image .image-placeholder { width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(140deg, #edf5f0, #d7e9df); }
+    .project-content { flex: 1; display: flex; flex-direction: column; padding: 17px; }
+    .project-categories { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .category { margin: 0; padding: 4px 8px; border-radius: 5px; color: #315c54; background: #edf5f0; font-size: .68rem; font-weight: 600; line-height: 1.35; }
+    .project-title { margin: 0 0 8px; color: var(--text); font-size: 1.03rem; font-weight: 600; line-height: 1.4; }
+    .project-description { display: -webkit-box; min-height: 0; margin: 0 0 17px; overflow: hidden; color: var(--text-light); font-size: .82rem; line-height: 1.65; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+    .project-meta { gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+    .project-price { color: var(--text); font-size: .94rem; font-weight: 700; white-space: nowrap; }
+    .project-meta .btn-primary, .submit-btn { min-height: 40px; padding: 8px 12px; border: 1px solid var(--primary); border-radius: 7px; background: var(--primary); font-size: .8rem; }
+    .project-meta .btn-primary:hover, .submit-btn:hover { border-color: var(--primary-dark); background: var(--primary-dark); }
+    .catalogue-empty { grid-column: 1 / -1; padding: 35px 20px; border: 1px dashed var(--border); border-radius: 10px; color: var(--text-light); text-align: center; }
+
+    @media (max-width: 768px) {
+        .catalogue-hero { grid-template-columns: 1fr; gap: 22px; padding: 27px 22px; }
+        .hero-note { padding: 14px 0 0; border-top: 1px solid #cbded3; border-left: 0; }
+        .hero-actions { align-items: stretch; }
+        .hero-action { min-height: 46px; }
+        .tabs { overflow-x: auto; }
+        .tab { white-space: nowrap; }
+        .content-section { padding: 20px 16px; }
+        .content-section h2 { font-size: 1.3rem; }
+        .catalogue-count { width: 100%; margin-left: 0; }
+        .project-content { padding: 16px; }
+    }
+</style>
+
+<div class="projects-home mt-4">
+    <section class="catalogue-hero" aria-labelledby="catalogue-title">
+        <div class="hero-copy">
+            <p class="hero-kicker">Project catalogue</p>
+            <h1 id="catalogue-title">Find a project in your field of study.</h1>
+            <p class="hero-description">Browse academic projects across Nursing, Engineering, Business, Technology, and other courses. Read each listing to understand its topic and what it includes.</p>
+            <div class="hero-actions">
+                <a class="hero-action hero-action-primary" href="#marketplace">Browse available projects <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+                {% if request.user.is_authenticated %}
+                <button class="hero-action hero-action-secondary" type="button" data-tab="custom">Request a custom project</button>
+                {% else %}
+                <a class="hero-action hero-action-secondary" href="{% url 'auth' %}">Sign in to request a project</a>
+                {% endif %}
+            </div>
+        </div>
+        <aside class="hero-note">
+            <p class="hero-note__label">Before you buy</p>
+            <p>Check with your supervisor that the project topic is accepted for your work. The project owner can then help you understand and work through the material.</p>
+        </aside>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Project options">
+        <button class="tab active" type="button" role="tab" data-tab="marketplace" aria-controls="marketplace" aria-selected="true">Available projects</button>
+        {%if request.user.is_authenticated%}
+        <button class="tab" type="button" role="tab" data-tab="custom" aria-controls="custom" aria-selected="false">Request a project</button>
+        {%endif%}
+    </div> 
+
+    <!-- Project Marketplace Section -->
+    <div class="content-section active" id="marketplace" role="tabpanel">
+
+        <h2>
+            <i class="fas fa-book-open" aria-hidden="true"></i> Browse projects
+        </h2>
+        <div class="catalogue-toolbar">
+            <form class="catalogue-filter" method="get" action="">
+                <label for="course-filter">Filter by course</label>
+                <select id="course-filter" name="course" onchange="this.form.submit()">
+                    <option value="">All Courses</option>
+                    {% for course in courses %}
+                    <option value="{{ course.id }}" {% if course.id|stringformat:"s" == selected_course%}selected{%endif%}>
+                        {{ course.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </form>
+            {% if selected_course %}<a class="catalogue-clear" href="{% url 'project_page' %}">Clear filter</a>{% endif %}
+            <span class="catalogue-count">{{ page_obj.paginator.count }} project{{ page_obj.paginator.count|pluralize }}</span>
+        </div>
+
+        <div class="project-list">
+            {% for project in availiable_project_in_sch %}
+            <div class="project-card">
+                <div class="project-image">
+                    {% if project.projectImage1 %}
+                    <img src="{{ project.projectImage1.url }}" alt="Preview image for {{ project.name }}" loading="lazy">
+                    {% else %}
+                    <div class="image-placeholder"><i class="fas fa-file-lines" aria-hidden="true"></i></div>
+                    {% endif %}
+                </div>
+                <div class="project-content">
+                    <div class="project-categories">
+                        <span class="category">{{ project.category }}</span>
+                        <span class="category">{{ project.course }}</span>
+                    </div>
+                    <h3 class="project-title">{{ project.name }}</h3>
+                    <p class="project-description">{{ project.description }}</p>
+                    <div class="project-meta">
+                        <span class="project-price">GHS {{ project.price }}</span>
+                        <a href="{% url 'project_details' project.id %}" class="btn btn-primary">View details <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="catalogue-empty">There are no projects in this course yet. Try another course or clear the filter.</div>
+            {% endfor %}
+        </div>
+        {% include 'includes/pagination.html' %}
+
+    </div>
+    
+
+    <!-- Custom Projects Section -->
+
+    <div class="content-section" id="custom" role="tabpanel">
+        <h2><i class="fas fa-lightbulb"></i> Request Custom Project</h2>
+
+        <form id="customProjectForm" method="POST">
+            {% csrf_token %}
+
+            <!-- Project Title Field -->
+            <div class="form-group">
+                <label for="id_project_title" class="required">Project Title</label>
+                {{ form.project_title }}
+                {% if form.project_title.errors %}
+                <div class="error-message" style="color: #e74c3c; font-size: 14px; margin-top: 5px;">
+                    {{ form.project_title.errors }}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Project Category Field -->
+            <div class="form-group">
+                <label class="required">Project Category</label>
+                {{ form.project_category }}
+                {% if form.project_category.errors %}
+                <div class="error-message" style="color: #e74c3c; font-size: 14px; margin-top: 5px;">
+                    {{ form.project_category.errors }}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Project Description Field -->
+            <div class="form-group">
+                <label for="id_project_description" class="required">Project Description</label>
+                {{ form.project_description }}
+                {% if form.project_description.errors %}
+                <div class="error-message" style="color: #e74c3c; font-size: 14px; margin-top: 5px;">
+                    {{ form.project_description.errors }}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Technologies Field -->
+            <div class="form-group">
+                <label for="id_Technologies">Technologies (Optional)</label>
+                {{ form.Technologies }}
+                {% if form.Technologies.errors %}
+                <div class="error-message" style="color: #e74c3c; font-size: 14px; margin-top: 5px;">
+                    {{ form.Technologies.errors }}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Estimated Budget Field -->
+            <div class="form-group">
+                <label for="id_estimated_budget" class="required">Estimated Budget ($)</label>
+                {{ form.estimated_budget }}
+                {% if form.estimated_budget.errors %}
+                <div class="error-message" style="color: #e74c3c; font-size: 14px; margin-top: 5px;">
+                    {{ form.estimated_budget.errors }}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Deadline Field -->
+            <div class="form-group">
+                <label for="id_deadline" class="required">Desired Deadline</label>
+                {{ form.deadline }}
+                {% if form.deadline.errors %}
+                <div class="error-message" style="color: #e74c3c; font-size: 14px; margin-top: 5px;">
+                    {{ form.deadline.errors }}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Contact Info Field -->
+            <div class="form-group">
+                <label for="id_contact_info" class="required">Contact Information</label>
+                {{ form.contact_info }}
+                {% if form.contact_info.errors %}
+                <div class="error-message" style="color: #e74c3c; font-size: 14px; margin-top: 5px;">
+                    {{ form.contact_info.errors }}
+                </div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-paper-plane"></i> Submit Request
+            </button>
+
+            <p class="form-note">Fields marked with * are required</p>
+        </form>
+    </div>
+   
+</div>
+
+<script>
+    // Tab switching functionality
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
+            // Add active class to clicked tab
+            tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
+
+            // Hide all content sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show the corresponding content section
+            const tabId = tab.getAttribute('data-tab');
+            document.getElementById(tabId).classList.add('active');
+        });
+
+    });
+
+    const customProjectCta = document.querySelector('.hero-action-secondary[data-tab="custom"]');
+    if (customProjectCta) {
+        customProjectCta.addEventListener('click', () => {
+            document.querySelector('.tab[data-tab="custom"]')?.click();
+            document.getElementById('custom')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
+
+
+</script>
+
+{%endblock%}

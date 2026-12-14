@@ -1,0 +1,776 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ProjectHub - Final Year Projects Marketplace{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/google-signin.css' %}">
+
+
+    <style>
+        :root {
+            --bs-primary: #26756f;
+            --bs-primary-rgb: 38, 117, 111;
+            --secondary: #BCDDDC;
+            --accent: #BCDDDC;
+            --light: #F5FAFA;
+            --dark: #243536;
+            --success: #4bb543;
+            --primary: #26756F;
+            --primary-dark: #1D625D;
+            --text: #243536;
+            --text-light: #5F7776;
+            --bg: #F5FAFA;
+            --card-bg: #FFFFFF;
+            --border: #D7E7E6;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --shadow-hover: rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode {
+            --primary: #26756F;
+            --primary-dark: #1D625D;
+            --secondary: #598F8B;
+            --accent: #BCDDDC;
+            --text: #f8f9fa;
+            --text-light: #adb5bd;
+            --bg: #121212;
+            --card-bg: #1e1e1e;
+            --border: #2d2d2d;
+            --shadow: rgba(0, 0, 0, 0.2);
+            --shadow-hover: rgba(0, 0, 0, 0.3);
+        }
+
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .swal2-popup {
+            font-family: 'Your Font', sans-serif;
+        }
+
+        .swal2-confirm {
+            border-radius: 8px !important;
+        }
+
+        .swal2-cancel {
+            border-radius: 8px !important;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 0.8rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: white !important;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            padding: 8px 16px !important;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--accent);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        @media (min-width: 1400px) {
+            .auth-buttons {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+
+            .auth-buttons .navbar-nav {
+                flex-wrap: nowrap;
+                justify-content: space-between;
+                gap: 2px;
+            }
+
+            .auth-buttons .nav-item,
+            .navbar .dropdown {
+                flex-shrink: 0;
+            }
+
+            .auth-buttons .nav-link {
+                white-space: nowrap;
+                margin: 0;
+                padding: 8px 9px !important;
+                font-size: 0.95rem;
+            }
+
+            .guest-nav {
+                display: flex;
+                align-items: center;
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+
+            .guest-nav .navbar-nav {
+                justify-content: flex-start;
+                gap: 8px;
+            }
+
+            .guest-nav .nav-item {
+                flex-shrink: 0;
+            }
+
+            .guest-nav .nav-link {
+                white-space: nowrap;
+                margin: 0;
+                padding: 8px 12px !important;
+            }
+
+            .guest-nav .btn {
+                margin-left: auto;
+            }
+        }
+
+        .navbar-toggler {
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .auth-buttons .btn {
+            margin-left: 10px;
+            border-radius: 6px;
+            font-weight: 500;
+            padding: 8px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-login:hover {
+            background-color: white;
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-signup {
+            background-color: var(--accent);
+            border: 2px solid var(--accent);
+            color: var(--dark);
+        }
+
+        .btn-signup:hover {
+            background-color: transparent;
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .auth-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            background-color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+ 
+
+        /* Responsive adjustments */
+        @media (max-width: 1399.98px) {
+            .auth-buttons {
+                margin-top: 15px;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .auth-buttons .navbar-nav {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .navbar .dropdown.ms-auto {
+                margin: 12px 0 0 !important;
+            }
+
+            .auth-buttons .btn {
+                margin: 5px 0;
+                width: 100%;
+            }
+
+            .navbar-collapse {
+                padding: 15px 0;
+            }
+        }
+
+        /* Pulse animation for project icon */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* dynamic bg */
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 26px;
+            border-radius: 50px;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0 3px;
+            transition: background 0.3s ease;
+        }
+
+        .theme-toggle-handle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .dark-mode .theme-toggle-handle {
+            transform: translateX(24px);
+        }
+
+
+        /* footer */
+        .footer {
+  background:linear-gradient(135deg, #173b3a, #24534d);
+  color: #ffffff;
+  padding: 50px 20px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer h2, .footer h3 {
+  color: #ffd6a5;
+}
+
+.footer p, .footer a {
+  color: #eaf5f4;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: #ffad88;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin: 8px 0;
+}
+
+.footer-social .social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.footer-social .social-icons a {
+  font-size: 20px;
+  color: #ffffff;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.footer-social .social-icons a:hover {
+  color: #ffad88;
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+}
+
+/* Bootstrap primary palette: align framework components with the ProjectHub teal. */
+a { color: #26756f; }
+a:hover { color: #1d625d; }
+
+.btn-primary,
+.btn-primary:disabled,
+.btn-primary.disabled {
+    color: #fff;
+    background-color: #26756f;
+    border-color: #26756f;
+}
+
+.btn-primary:hover,
+.btn-check:focus + .btn-primary,
+.btn-primary:focus {
+    color: #fff;
+    background-color: #1d625d;
+    border-color: #1d625d;
+}
+
+.btn-check:focus + .btn-primary,
+.btn-primary:focus,
+.btn-check:checked + .btn-primary:focus,
+.btn-check:active + .btn-primary:focus,
+.btn-primary:active:focus,
+.btn-primary.active:focus {
+    box-shadow: 0 0 0 .25rem rgba(38, 117, 111, .32);
+}
+
+.btn-check:checked + .btn-primary,
+.btn-check:active + .btn-primary,
+.btn-primary:active,
+.btn-primary.active,
+.show > .btn-primary.dropdown-toggle {
+    color: #fff;
+    background-color: #174f4b;
+    border-color: #174f4b;
+}
+
+.btn-outline-primary {
+    color: #26756f;
+    border-color: #26756f;
+}
+
+.btn-outline-primary:hover,
+.btn-check:checked + .btn-outline-primary,
+.btn-check:active + .btn-outline-primary,
+.btn-outline-primary:active,
+.btn-outline-primary.active,
+.btn-outline-primary.dropdown-toggle.show {
+    color: #fff;
+    background-color: #26756f;
+    border-color: #26756f;
+}
+
+.btn-outline-primary:focus,
+.btn-check:focus + .btn-outline-primary,
+.btn-check:checked + .btn-outline-primary:focus,
+.btn-check:active + .btn-outline-primary:focus,
+.btn-outline-primary:active:focus,
+.btn-outline-primary.active:focus {
+    box-shadow: 0 0 0 .25rem rgba(38, 117, 111, .32);
+}
+
+.btn-outline-primary:disabled,
+.btn-outline-primary.disabled { color: #26756f; }
+
+.text-primary, .link-primary { color: #26756f !important; }
+.link-primary:hover, .link-primary:focus { color: #1d625d !important; }
+.page-link { color: #26756f; }
+.page-link:hover, .page-link:focus { color: #1d625d; }
+.page-link:focus, .btn-close:focus { box-shadow: 0 0 0 .25rem rgba(38, 117, 111, .22); }
+.bg-primary { background-color: #26756f !important; }
+.border-primary { border-color: #26756f !important; }
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link,
+.dropdown-item.active,
+.dropdown-item:active,
+.pagination .page-item.active .page-link,
+.progress-bar,
+.list-group-item.active {
+    color: #fff;
+    background-color: #26756f;
+    border-color: #26756f;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus,
+.form-switch .form-check-input:focus,
+.btn:focus {
+    border-color: #76aaa4;
+    box-shadow: 0 0 0 .25rem rgba(38, 117, 111, .22);
+}
+
+.form-check-input:checked,
+.form-check-input:indeterminate,
+.form-switch .form-check-input:checked {
+    background-color: #26756f;
+    border-color: #26756f;
+}
+
+.form-range::-webkit-slider-thumb { background-color: #26756f; }
+.form-range::-moz-range-thumb { background-color: #26756f; }
+
+.accordion-button:not(.collapsed) {
+    color: #1d625d;
+    background-color: #e4f1ee;
+    box-shadow: inset 0 -1px 0 #c8e2dc;
+}
+
+.accordion-button:focus { border-color: #76aaa4; box-shadow: 0 0 0 .25rem rgba(38, 117, 111, .22); }
+
+.alert-primary {
+    color: #174f4b;
+    background-color: #e4f1ee;
+    border-color: #c8e2dc;
+}
+
+.alert-primary .alert-link { color: #123f3c; }
+.list-group-item-primary { color: #174f4b; background-color: #e4f1ee; }
+.list-group-item-primary.list-group-item-action:hover,
+.list-group-item-primary.list-group-item-action:focus { color: #174f4b; background-color: #d7eae5; }
+.table-primary {
+    --bs-table-color: #173b3a;
+    --bs-table-bg: #e4f1ee;
+    --bs-table-striped-bg: #dcece8;
+    --bs-table-striped-color: #173b3a;
+    --bs-table-active-bg: #d3e7e2;
+    --bs-table-active-color: #173b3a;
+    --bs-table-hover-bg: #d8ebe6;
+    --bs-table-hover-color: #173b3a;
+    --bs-table-border-color: #c8e2dc;
+    color: #173b3a;
+    border-color: #c8e2dc;
+}
+.table-primary > :not(caption) > * > * { color: #173b3a; background-color: #e4f1ee; border-color: #c8e2dc; }
+    </style>
+    {% block extra_head %}{% endblock %}
+
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+    {% block page_background %}{% endblock %}
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-xxl navbar-dark fixed-top mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="fas fa-graduation-cap pulse text-white"></i> ProjectHub
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                {% if user.is_authenticated %}
+                <div class="auth-buttons">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'home' %}">
+                                <i class="fas fa-house me-1"></i> Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == '/projects/' %}active{% endif %}"
+                                href="{% url 'project_page' %}">
+                                <i class="fas fa-project-diagram me-1"></i> Projects
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == '/receipt' %}active{% endif %}"
+                                href="{% url 'receipt' %}">
+                                <i class="fas fa-receipt me-1"></i> Receipts
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if '/purchases/support/' in request.path %}active{% endif %}"
+                                href="{% url 'purchase_support' %}">
+                                <i class="fas fa-handshake me-1"></i> Project support
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if '/support/complaints/' in request.path %}active{% endif %}"
+                                href="{% url 'complaint_list' %}">
+                                <i class="fas fa-life-ring me-1"></i> Support
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == '/upload' %}active{% endif %}"
+                                href="{% url 'upload_project' %}">
+                                <i class="fas fa-upload me-1"></i> Upload
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == '/my_uploaded_projects' %}active{% endif %}"
+                                href="{% url 'my_uploaded_projects' %}">
+                                <i class="fas fa-folder-open me-1"></i> My projects
+                            </a>
+                        </li>
+                        {% if request.user.is_superuser %}
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == '/todays-purchases' %}active{% endif %}"
+                                href="{% url 'todays_purchases' %}">
+                                <i class="fa-solid fa-cart-shopping me-1"></i> Today's purchases
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <div class="dropdown ms-auto">
+                    <a class="btn dropdown-toggle d-flex align-items-center text-white" href="#" role="button"
+                        id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        {% if request.user.profile_pic %}
+                        <img src="{{ request.user.profile_pic.url }}" alt="Profile" width="32" height="32"
+                            class="rounded-circle me-2">
+                        {% else %}
+                        <div class="profile-placeholder rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2"
+                            style="width: 32px; height: 32px;">
+                            {{ request.user.username|first|upper }}
+                        </div>
+                        {% endif %}
+                        <span class="d-none d-lg-inline text-white">{{ request.user.username }}</span>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item" href="{% url 'profile' %}">
+                                <i class="fas fa-user-edit me-2"></i>My profile
+                            </a></li>
+                        <li><a class="dropdown-item" href="{% url 'edit_profile' %}">
+                                <i class="fas fa-user-edit me-2"></i>Edit Profile
+                            </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="{% url 'logout' %}">
+                                <i class="fas fa-sign-out-alt me-2"></i>Logout
+                            </a></li>
+                    </ul>
+                </div>
+                {% else %}
+                <div class="auth-buttons guest-nav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'home' %}">
+                                <i class="fas fa-house me-1"></i> Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == '/projects/' %}active{% endif %}"
+                                href="{% url 'project_page' %}">
+                                <i class="fas fa-project-diagram me-1"></i> Projects
+                            </a>
+                        </li>
+                    </ul>
+                    <a href="{% url 'auth' %}" class="btn btn-login">
+                        <i class="fas fa-sign-in-alt me-1"></i> Login
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content mt-4" style="padding-top: 80px;">
+        <div class="container">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show mt-3">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            {% block content %}
+            <!-- Page-specific content will go here -->
+            {% endblock %}
+        </div>
+    </div>
+
+    <!-- Footer -->
+ <footer class="footer mt-5">
+  <div class="footer-container">
+    
+    <!-- About Section -->
+    <div class="footer-about">
+      <h2>Final Year Projects Hub</h2>
+      <p>Your trusted platform to buy and download final year projects with ease. 
+         Empowering students to complete their academic journey successfully.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="{% url 'project_page'%}">Projects</a></li>
+        <li><a href="{% url 'upload_project' %}">Upload a project</a></li>
+        <li><a href="">Contact Us</a></li>
+        <li><a href="">FAQ</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-contact">
+      <h3>Contact</h3>
+      <p>Email: <a href="mailto:support@projecthub.com">support@projecthub.com</a></p>
+      <p>Phone: +233 596878044</p>
+      <p>Location: Kumasi, Ghana</p>
+    </div>
+
+    <!-- Social Media -->
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Text -->
+  <div class="footer-bottom">
+    <p>&copy; <span id="currentYear"></span> Final Year Projects Hub | All Rights Reserved </p>
+  </div>
+</footer>
+
+    <script>
+        // Add active class to current page in navbar
+        document.addEventListener('DOMContentLoaded', function () {
+            const currentLocation = location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentLocation) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+
+            // Save theme preference to localStorage
+            if (document.body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Automatically update the current year in the copyright notice
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+    {% block extra_scripts %}{% endblock %}
+    <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+</body>
+
+</html>

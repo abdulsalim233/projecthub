@@ -1,0 +1,213 @@
+{% extends 'base.html' %}
+{% block title %} edit_profile {%endblock%}
+
+{% block content %}
+  <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .profile-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+        .profile-picture {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #e9ecef;
+            margin: 0 auto 20px;
+            display: block;
+        }
+        .form-control:focus {
+            border-color: #6c757d;
+            box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.25);
+        }
+        .btn-primary {
+            background-color: #26756f;
+            border-color: #26756f;
+        }
+        .btn-primary:hover {
+            background-color: #1d625d;
+            border-color: #1d625d;
+        }
+        .file-upload {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+        .file-upload-btn {
+            width: 100%;
+            padding: 10px;
+            background: #f8f9fa;
+            border: 1px dashed #ccc;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .file-upload input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+        .current-picture-label {
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <h2>Edit Profile</h2>
+            <p>Update your personal information</p>
+        </div>
+        
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <!-- Profile Picture Section -->
+            <div class="mb-4 text-center">
+                <label class="current-picture-label">Current Profile Picture</label>
+                <img id="profile-pic-preview" src="{% if form.instance.profile_pic %}{{ form.instance.profile_pic.url }}{% else %}https://via.placeholder.com/150{% endif %}" 
+                     alt="Profile Picture" class="profile-picture">
+                
+                <div class="mt-3 file-upload">
+                    <label class="file-upload-btn">
+                        Change Picture
+                        <input type="file" id="id_profile_pic" name="profile_pic" accept="image/*">
+                    </label>
+                </div>
+                <div class="form-text">Click "Change Picture" to upload a new profile photo</div>
+            </div>
+            
+            <!-- Username Field -->
+            <div class="mb-3">
+                <label for="id_username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="id_username" name="username" 
+                       value="{{ form.username.value|default:'' }}" required>
+                {% if form.username.errors %}
+                    <div class="text-danger mt-1">
+                        {% for error in form.username.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            {% if not form.instance.phone %}
+            <div class="alert alert-info" role="status">
+                Add a phone number to finish setting up your account before continuing.
+            </div>
+            {% endif %}
+
+            <!-- First name -->
+            <div class="mb-3">
+                <label for="id_first_name" class="form-label">First name</label>
+                <input type="text" class="form-control" id="id_first_name" name="first_name" 
+                       value="{{ form.first_name.value|default:'' }}">
+                {% if form.first_name.errors %}
+                    <div class="text-danger mt-1">
+                        {% for error in form.first_name.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Last name -->
+            <div class="mb-3">
+                <label for="id_last_name" class="form-label">Last name</label>
+                <input type="text" class="form-control" id="id_last_name" name="last_name" 
+                       value="{{ form.last_name.value|default:'' }}">
+                {% if form.last_name.errors %}
+                    <div class="text-danger mt-1">
+                        {% for error in form.last_name.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- Email Field -->
+            <div class="mb-3">
+                <label for="id_email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="id_email" name="email" 
+                       value="{{ form.email.value|default:'' }}" required>
+                {% if form.email.errors %}
+                    <div class="text-danger mt-1">
+                        {% for error in form.email.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- Required phone number -->
+            <div class="mb-4">
+                <label for="id_phone" class="form-label">Phone number</label>
+                {{ form.phone }}
+                {% if form.phone.errors %}
+                    <div class="text-danger mt-1">
+                        {% for error in form.phone.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Optional school name -->
+            <div class="mb-4">
+                <label for="id_school_name" class="form-label">School (optional)</label>
+                {{ form.school_name }}
+                {% if form.school_name.errors %}
+                    <div class="text-danger mt-1">
+                        {% for error in form.school_name.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- Buttons -->
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary me-md-2">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+        </form>
+
+    </div>
+
+    <script>
+        // Preview profile picture when a new one is selected
+        document.getElementById('id_profile_pic').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profile-pic-preview').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+
+{%endblock%}

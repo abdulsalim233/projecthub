@@ -1,0 +1,10 @@
+{% load static socialaccount %}
+<form method="post" action="{% provider_login_url 'google' process='login' %}" class="google-signin-form">
+    {% csrf_token %}
+    <button type="submit" class="google-signin-button">
+        <img src="{% static 'images/google-g.svg' %}" width="24" height="24" alt="" aria-hidden="true">
+        <span>Continue with Google</span>
+    </button>
+</form>
+
+

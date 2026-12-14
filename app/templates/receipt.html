@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% block title %}My receipts | ProjectHub{% endblock %}
+
+{% block content %}
+<style>
+    .receipts-page {
+        --receipt-ink: #173b3a;
+        --receipt-muted: #637873;
+        --receipt-line: #e2eae3;
+        padding: 28px 0 48px;
+        color: var(--receipt-ink);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .receipts-heading {
+        margin-bottom: 24px;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .receipts-eyebrow { margin: 0 0 8px; color: #a45e43; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .receipts-heading h1 { margin: 0; color: var(--receipt-ink); font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 600; letter-spacing: -.05em; line-height: 1.15; }
+    .receipts-intro { margin: 10px 0 0; color: var(--receipt-muted); font-size: .91rem; line-height: 1.65; }
+    .receipts-count { flex: 0 0 auto; padding: 8px 11px; border: 1px solid var(--receipt-line); border-radius: 7px; color: var(--receipt-muted); background: #fff; font-size: .78rem; }
+
+    .receipt-list { display: grid; gap: 12px; }
+
+    .receipt-entry {
+        padding: 21px 23px;
+        border: 1px solid var(--receipt-line);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 3px 12px rgba(23, 59, 58, .035);
+    }
+
+    .receipt-entry__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+    .receipt-entry__label { display: flex; align-items: center; gap: 8px; color: #26756f; font-size: .76rem; font-weight: 700; }
+    .receipt-entry__label i { font-size: .84rem; }
+    .receipt-entry__date { color: var(--receipt-muted); font-size: .8rem; }
+
+    .receipt-entry__main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .receipt-entry__project { min-width: 0; }
+    .receipt-entry__project h2 { margin: 0; color: var(--receipt-ink); font-size: 1.06rem; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+    .receipt-entry__reference { margin: 5px 0 0; color: #7a8d86; font-size: .76rem; overflow-wrap: anywhere; }
+    .receipt-entry__amount { color: var(--receipt-ink); font-size: 1.03rem; font-weight: 700; white-space: nowrap; }
+
+    .receipt-download {
+        min-height: 40px;
+        padding: 9px 13px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid #26756f;
+        border-radius: 7px;
+        color: #fff;
+        background: #26756f;
+        font-size: .8rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color .18s ease, border-color .18s ease;
+    }
+
+    .receipt-download:hover { border-color: #1d625d; color: #fff; background: #1d625d; }
+
+    .receipt-entry details { margin-top: 15px; padding-top: 12px; border-top: 1px solid #edf0eb; }
+    .receipt-entry summary { width: fit-content; color: #52726b; cursor: pointer; font-size: .79rem; font-weight: 600; }
+    .receipt-details { margin: 12px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+    .receipt-details div { min-width: 0; }
+    .receipt-details dt { margin-bottom: 3px; color: #81918b; font-size: .7rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    .receipt-details dd { margin: 0; color: #36514d; font-size: .82rem; overflow-wrap: anywhere; }
+
+    .receipts-empty { padding: 42px 22px; border: 1px dashed #cbdad1; border-radius: 12px; color: var(--receipt-muted); background: #fbfcf8; text-align: center; }
+    .receipts-empty i { margin-bottom: 12px; color: #26756f; font-size: 1.5rem; }
+    .receipts-empty h2 { margin: 0 0 7px; color: var(--receipt-ink); font-size: 1.1rem; font-weight: 600; }
+    .receipts-empty p { margin: 0 0 18px; font-size: .88rem; }
+    .receipts-empty a { color: #26756f; font-size: .85rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (max-width: 650px) {
+        .receipts-page { padding: 18px 0 36px; }
+        .receipts-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+        .receipt-entry { padding: 17px; }
+        .receipt-entry__main { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; }
+        .receipt-entry__amount { grid-column: 1; grid-row: 2; }
+        .receipt-download { grid-column: 2; grid-row: 1 / span 2; }
+        .receipt-details { grid-template-columns: 1fr; gap: 10px; }
+    }
+
+    @media (max-width: 380px) {
+        .receipt-entry__top { align-items: flex-start; flex-direction: column; }
+        .receipt-entry__main { grid-template-columns: 1fr; }
+        .receipt-entry__amount, .receipt-download { grid-column: 1; grid-row: auto; }
+        .receipt-download { justify-self: start; }
+    }
+</style>
+
+<main class="receipts-page">
+    <header class="receipts-heading">
+        <div>
+            <p class="receipts-eyebrow">Your purchases</p>
+            <h1>My receipts</h1>
+            <p class="receipts-intro">A record of completed project purchases. You can download a PDF receipt for any payment.</p>
+        </div>
+        <span class="receipts-count">{{ page_obj.paginator.count }} receipt{{ page_obj.paginator.count|pluralize }}</span>
+    </header>
+
+    <div class="receipt-list">
+        {% for payment in receipt %}
+        <article class="receipt-entry">
+            <div class="receipt-entry__top">
+                <span class="receipt-entry__label"><i class="fas fa-circle-check" aria-hidden="true"></i> Payment complete</span>
+                <time class="receipt-entry__date" datetime="{{ payment.payment_date|date:'c' }}">{{ payment.payment_date|date:"M j, Y · g:i A" }}</time>
+            </div>
+
+            <div class="receipt-entry__main">
+                <div class="receipt-entry__project">
+                    <h2>{{ payment.project.name }}</h2>
+                    <p class="receipt-entry__reference">Reference: {{ payment.transaction_id }}</p>
+                </div>
+                <span class="receipt-entry__amount">GHS {{ payment.amount }}</span>
+                <a class="receipt-download" href="{% url 'download_receipt' payment.id %}">
+                    <i class="fas fa-download" aria-hidden="true"></i> Download PDF
+                </a>
+            </div>
+
+            <details>
+                <summary>View receipt details</summary>
+                <dl class="receipt-details">
+                    <div><dt>Purchased by</dt><dd>{{ payment.bought_by.username }} · {{ payment.bought_by.email }}</dd></div>
+                    <div><dt>Project owner</dt><dd>{{ payment.project.uploaded_by.username }}</dd></div>
+                    <div><dt>Owner phone</dt><dd>{{ payment.project.uploaded_by.phone|default:"Not provided" }}</dd></div>
+                    <div><dt>Owner email</dt><dd>{{ payment.project.uploaded_by.email|default:"Not provided" }}</dd></div>
+                    <div><dt>Transaction reference</dt><dd>{{ payment.transaction_id }}</dd></div>
+                    <div><dt>Paid on</dt><dd>{{ payment.payment_date|date:"M j, Y, g:i A" }}</dd></div>
+                </dl>
+            </details>
+        </article>
+        {% empty %}
+        <div class="receipts-empty">
+            <i class="fas fa-receipt" aria-hidden="true"></i>
+            <h2>No purchases yet</h2>
+            <p>Completed purchases will appear here, along with their downloadable receipts.</p>
+            <a href="{% url 'project_page' %}">Browse available projects</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% include 'includes/pagination.html' %}
+</main>
+{% endblock %}

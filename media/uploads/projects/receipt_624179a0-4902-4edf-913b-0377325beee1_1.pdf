@@ -1,0 +1,653 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Annots [ 5 0 R ]
+/Contents 6 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/ExtGState <<
+/gRLs0 <<
+/ca 0.1
+>>
+>>
+/Font <<
+/F1 7 0 R
+/F1-0 8 0 R
+/F2 9 0 R
+/F2-0 10 0 R
+/F3 11 0 R
+/F4 12 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+5 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (http\072\057\057localhost\0729080\057receipts\057verify\05711\057A9083CA14DAA21667BB0F487288E7463\057)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 50 266.525 169.616 280.3 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+6 0 obj
+<<
+/Length 7558
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+Q
+q
+1 0 0 1 38 739.0898 cm
+q
+.090196 .231373 .227451 rg
+n 0 68.8 290.7943 -68.8 re f*
+.090196 .231373 .227451 rg
+n 290.7943 68.8 228.4813 -68.8 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 19 28.6 cm
+q
+1 0 0 1 0 0 cm
+q
+1.5 w
+BT 1 0 0 1 0 7.512 Tm 23.2 TL .5 Tc /F2 16 Tf 1 1 1 rg (PROJECTHUB) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+1 0 0 1 19 17 cm
+q
+1 0 0 1 0 0 cm
+q
+.75 w
+BT 1 0 0 1 0 3.756 Tm 11.6 TL /F1 8 Tf .811765 .882353 .858824 rg (Project marketplace) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+1 0 0 1 309.7943 30.775 cm
+q
+1 0 0 1 0 0 cm
+q
+1.21875 w
+BT 1 0 0 1 0 6.1035 Tm 66.96826 0 Td 18.85 TL /F2 13 Tf 1 1 1 rg (PAYMENT RECEIPT) Tj T* -66.96826 0 Td ET
+Q
+Q
+q
+Q
+Q
+q
+1 0 0 1 309.7943 19.175 cm
+q
+1 0 0 1 0 0 cm
+q
+.75 w
+BT 1 0 0 1 0 3.756 Tm 144.2413 0 Td 11.6 TL /F1 8 Tf .835294 .909804 .87451 rg (RCP-000011) Tj T* -144.2413 0 Td ET
+Q
+Q
+q
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 38 703.0398 cm
+q
+1 0 0 1 0 -15 cm
+q
+.84375 w
+BT 1 0 0 1 0 27.2255 Tm 13.05 TL /F2 9 Tf .14902 .458824 .435294 rg /F3 9 Tf 13.05 TL (3) Tj /F2 9 Tf 13.05 TL (  PAYMENT CONFIRMED) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+1 0 0 1 38 689.9898 cm
+q
+1 0 0 1 0 0 cm
+q
+.84375 w
+BT 1 0 0 1 0 4.2255 Tm 13.05 TL /F1 9 Tf .376471 .454902 .435294 rg (This document records a completed payment on ProjectHub.) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+1 0 0 1 38 606.0398 cm
+q
+.933333 .964706 .945098 rg
+n 0 68.95 519.2756 -68.95 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 13 46.35 cm
+q
+1 0 0 1 0 0 cm
+q
+.75 w
+BT 1 0 0 1 0 3.756 Tm 11.6 TL /F1 8 Tf .360784 .458824 .431373 rg (TOTAL PAID) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+1 0 0 1 13 11 cm
+q
+1 0 0 1 0 0 cm
+q
+2.15625 w
+BT 1 0 0 1 0 10.7985 Tm 33.35 TL /F2 23 Tf .090196 .231373 .227451 rg (GHS 12.90) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+2 J
+1 j
+.839216 .905882 .870588 RG
+.75 w
+n 0 68.95 m 519.2756 68.95 l S
+n 0 0 m 0 68.95 l S
+n 519.2756 0 m 519.2756 68.95 l S
+n 0 0 m 519.2756 0 l S
+n 0 68.95 m 519.2756 68.95 l S
+n 0 46.35 m 0 68.95 l S
+n 519.2756 46.35 m 519.2756 68.95 l S
+n 0 46.35 m 519.2756 46.35 l S
+n 0 68.95 m 519.2756 68.95 l S
+n 0 46.35 m 0 68.95 l S
+n 519.2756 46.35 m 519.2756 68.95 l S
+n 0 46.35 m 519.2756 46.35 l S
+n 0 46.35 m 519.2756 46.35 l S
+n 0 0 m 0 46.35 l S
+n 519.2756 0 m 519.2756 46.35 l S
+n 0 0 m 519.2756 0 l S
+n 0 46.35 m 519.2756 46.35 l S
+n 0 0 m 0 46.35 l S
+n 519.2756 0 m 519.2756 46.35 l S
+n 0 0 m 519.2756 0 l S
+Q
+Q
+Q
+q
+1 0 0 1 38 557.7898 cm
+q
+1 0 0 1 0 -9 cm
+q
+.9375 w
+BT 1 0 0 1 0 20.445 Tm 14.5 TL /F2 10 Tf .090196 .231373 .227451 rg (Transaction details) Tj T* ET
+Q
+Q
+q
+q
+.87451 .909804 .882353 RG
+.75 w
+n 0 0 m 519.2756 0 l S
+Q
+Q
+Q
+q
+1 0 0 1 38 449.5898 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 8 89.6 cm
+q
+1 0 0 1 0 0 cm
+q
+.75 w
+BT 1 0 0 1 0 3.756 Tm 11.6 TL /F1 8 Tf .443137 .509804 .490196 rg (Project) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+1 0 0 1 168.9754 88.15 cm
+q
+1 0 0 1 0 -0.000001 cm
+q
+1 0 0 1 0 0 cm
+q
+.84375 w
+BT 1 0 0 1 0 4.2255 Tm 13.05 TL /F1 9 Tf .141176 .235294 .223529 rg (NANA) Tj T* ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 8 62.55 cm
+q
+1 0 0 1 0 0 cm
+q
+.75 w
+BT 1 0 0 1 0 3.756 Tm 11.6 TL /F1 8 Tf .443137 .509804 .490196 rg (Transaction reference) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+1 0 0 1 168.9754 61.1 cm
+q
+1 0 0 1 0 -0.000001 cm
+q
+1 0 0 1 0 0 cm
+q
+.84375 w
+BT 1 0 0 1 0 4.2255 Tm 13.05 TL /F1 9 Tf .141176 .235294 .223529 rg (624179a0-4902-4edf-913b-0377325beee1) Tj T* ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 8 35.5 cm
+q
+1 0 0 1 0 0 cm
+q
+.75 w
+BT 1 0 0 1 0 3.756 Tm 11.6 TL /F1 8 Tf .443137 .509804 .490196 rg (Payment date) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+1 0 0 1 168.9754 34.05 cm
+q
+1 0 0 1 0 -0.000001 cm
+q
+1 0 0 1 0 0 cm
+q
+.84375 w
+BT 1 0 0 1 0 4.2255 Tm 13.05 TL /F1 9 Tf .141176 .235294 .223529 rg (Dec 9, 2026, 2:42 PM) Tj T* ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 8 8.449999 cm
+q
+1 0 0 1 0 0 cm
+q
+.75 w
+BT 1 0 0 1 0 3.756 Tm 11.6 TL /F1 8 Tf .443137 .509804 .490196 rg (Receipt generated) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+1 0 0 1 168.9754 7.000001 cm
+q
+1 0 0 1 0 -0.000001 cm
+q
+1 0 0 1 0 0 cm
+q
+.84375 w
+BT 1 0 0 1 0 4.2255 Tm 13.05 TL /F1 9 Tf .141176 .235294 .223529 rg (Dec 10, 2026, 3:28 PM) Tj T* ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+2 J
+1 j
+.929412 .945098 .929412 RG
+.75 w
+n 0 81.15 m 160.9754 81.15 l S
+n 160.9754 81.15 m 519.2756 81.15 l S
+n 0 54.1 m 160.9754 54.1 l S
+n 160.9754 54.1 m 519.2756 54.1 l S
+n 0 27.05 m 160.9754 27.05 l S
+n 160.9754 27.05 m 519.2756 27.05 l S
+n 0 0 m 160.9754 0 l S
+n 160.9754 0 m 519.2756 0 l S
+Q
+Q
+Q
+q
+1 0 0 1 38 407.3398 cm
+q
+1 0 0 1 0 -9 cm
+q
+.9375 w
+BT 1 0 0 1 0 20.445 Tm 14.5 TL /F2 10 Tf .090196 .231373 .227451 rg (Payment parties) Tj T* ET
+Q
+Q
+q
+q
+.87451 .909804 .882353 RG
+.75 w
+n 0 0 m 519.2756 0 l S
+Q
+Q
+Q
+q
+1 0 0 1 38 335.4898 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 11 50.975 cm
+q
+1 0 0 1 0 0 cm
+q
+.703125 w
+BT 1 0 0 1 0 3.52125 Tm 10.875 TL /F2 7.5 Tf .443137 .509804 .490196 rg (STUDENT) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+1 0 0 1 11 22.325 cm
+q
+1 0 0 1 0 0 cm
+q
+.796875 w
+.796875 w
+BT 1 0 0 1 0 16.31575 Tm 12.325 TL /F1 8.5 Tf .141176 .235294 .223529 rg (student1) Tj  T* (student1@gmail.com) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+1 0 0 1 270.6378 50.975 cm
+q
+1 0 0 1 0 0 cm
+q
+.703125 w
+BT 1 0 0 1 0 3.52125 Tm 10.875 TL /F2 7.5 Tf .443137 .509804 .490196 rg (PROJECT OWNER) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+1 0 0 1 270.6378 9.999999 cm
+q
+1 0 0 1 0 0 cm
+q
+.796875 w
+.796875 w
+.796875 w
+BT 1 0 0 1 0 28.64075 Tm 12.325 TL /F1 8.5 Tf .141176 .235294 .223529 rg (student3) Tj  T* (0596878043) Tj  T* (student3@gmail.com) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+2 J
+1 j
+.882353 .913725 .886275 RG
+.75 w
+n 0 71.85 m 259.6378 71.85 l S
+n 0 0 m 0 71.85 l S
+n 259.6378 0 m 259.6378 71.85 l S
+n 0 0 m 259.6378 0 l S
+n 259.6378 71.85 m 519.2756 71.85 l S
+n 259.6378 0 m 259.6378 71.85 l S
+n 519.2756 0 m 519.2756 71.85 l S
+n 259.6378 0 m 519.2756 0 l S
+Q
+Q
+Q
+q
+1 0 0 1 38 238.2898 cm
+q
+.980392 .984314 .972549 rg
+n 0 84.2 519.2756 -84.2 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 12 60.15 cm
+q
+1 0 0 1 0 0 cm
+q
+.84375 w
+BT 1 0 0 1 0 4.2255 Tm 13.05 TL /F2 9 Tf .090196 .231373 .227451 rg (Verify this receipt) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+1 0 0 1 12 44.55 cm
+q
+1 0 0 1 0 0 cm
+q
+.75 w
+BT 1 0 0 1 0 3.756 Tm 11.6 TL /F1 8 Tf .380392 .454902 .431373 rg (Use the secure ProjectHub verification page to compare this receipt with the recorded payment.) Tj T* ET
+Q
+Q
+q
+Q
+Q
+q
+1 0 0 1 12 11 cm
+q
+1 0 0 1 0 0 cm
+q
+.75 w
+.14902 .458824 .435294 RG
+n 0 16.73525 m 119.616 16.73525 l S
+.75 w
+BT 1 0 0 1 0 18.23525 Tm 13.775 TL /F1 8 Tf .14902 .458824 .435294 rg (Open the secure verification page) Tj /F1 9.5 Tf .141176 .235294 .223529 rg  T* /F4 8.5 Tf .090196 .231373 .227451 rg (Verification code: A9083CA14DAA21667BB0F487288E7463) Tj /F1 9.5 Tf .141176 .235294 .223529 rg  T* ET
+Q
+Q
+q
+Q
+Q
+q
+2 J
+1 j
+.87451 .909804 .882353 RG
+.75 w
+n 0 84.2 m 519.2756 84.2 l S
+n 0 0 m 0 84.2 l S
+n 519.2756 0 m 519.2756 84.2 l S
+n 0 0 m 519.2756 0 l S
+n 0 84.2 m 519.2756 84.2 l S
+n 0 0 m 0 84.2 l S
+n 519.2756 0 m 519.2756 84.2 l S
+n 0 0 m 519.2756 0 l S
+n 0 84.2 m 519.2756 84.2 l S
+n 0 0 m 0 84.2 l S
+n 519.2756 0 m 519.2756 84.2 l S
+n 0 0 m 519.2756 0 l S
+Q
+Q
+Q
+q
+1 0 0 1 38 193.5398 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 -0.000001 cm
+q
+1 0 0 1 0 0 cm
+q
+.703125 w
+.703125 w
+BT 1 0 0 1 0 14.39625 Tm 482.1806 0 Td 10.875 TL /F1 7.5 Tf .470588 .529412 .501961 rg (ProjectHub) Tj  T* -15.84001 0 Td (Payment record) Tj T* -466.3406 0 Td ET
+Q
+Q
+q
+Q
+Q
+q
+2 J
+1 j
+.87451 .909804 .882353 RG
+.75 w
+n 0 29.75 m 519.2756 29.75 l S
+n 0 29.75 m 519.2756 29.75 l S
+n 0 29.75 m 519.2756 29.75 l S
+Q
+Q
+Q
+ 
+
+Q
+
+q
+0.0 0.0 595.2756 841.8898 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+q
+0.14902 0.458824 0.435294 rg
+/gRLs0 gs
+BT
+/F2-0 30.95433 Tf
+37.1452 TL
+ET
+0.819152 0.573576 -0.573576 0.819152 297.6378 420.9449 cm
+BT
+1 0 0 1 -118.7253 0 Tm
+(abdelsaleem233) Tj
+T*
+ET
+Q
+Q
+
+
+endstream
+endobj
+7 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+8 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+9 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+10 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+11 0 obj
+<<
+/BaseFont /ZapfDingbats
+/Name /F3
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+12 0 obj
+<<
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+/Name /F4
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000484 00000 n 
+0000000726 00000 n 
+0000008336 00000 n 
+0000008443 00000 n 
+0000008550 00000 n 
+0000008662 00000 n 
+0000008775 00000 n 
+0000008859 00000 n 
+trailer
+<<
+/Size 13
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+8970
+%%EOF

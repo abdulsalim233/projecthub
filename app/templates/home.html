@@ -1,0 +1,1103 @@
+{% extends 'base.html' %}
+
+{% block title %}ProjectHub | Start your project journey{% endblock %}
+
+{% block content %}
+<style>
+    .home-hero {
+        --hero-ink: #173b3a;
+        --hero-muted: #58716d;
+        --hero-teal: #26756f;
+        --hero-coral: #e77a5d;
+        --hero-paper: #fffdf8;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        overflow: hidden;
+        color: var(--hero-ink);
+        background:
+            radial-gradient(ellipse at 81% 13%, rgba(247, 209, 164, .48), transparent 30%),
+            linear-gradient(135deg, #fbf7ed 0%, #f3f8f3 56%, #eaf4ef 100%);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .home-hero__inner {
+        width: min(1240px, 100%);
+        min-height: min(690px, calc(100svh - 100px));
+        margin: 0 auto;
+        padding: clamp(68px, 9vw, 112px) 28px clamp(74px, 10vw, 128px);
+        display: grid;
+        grid-template-columns: minmax(0, 1.04fr) minmax(380px, .96fr);
+        align-items: center;
+        gap: clamp(38px, 7vw, 96px);
+    }
+
+    .home-hero__copy { animation: hero-rise .7s ease-out both; }
+
+    .home-hero__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 24px;
+        color: var(--hero-teal);
+        font-size: .76rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+
+    .home-hero__eyebrow::before {
+        width: 25px;
+        height: 2px;
+        content: '';
+        background: var(--hero-coral);
+    }
+
+    .home-hero h1 {
+        max-width: 690px;
+        margin: 0;
+        color: var(--hero-ink);
+        font-size: clamp(2.65rem, 5.1vw, 4.6rem);
+        font-weight: 600;
+        letter-spacing: -.065em;
+        line-height: 1.06;
+    }
+
+    .home-hero h1 span { color: var(--hero-teal); }
+
+    .home-hero__description {
+        max-width: 550px;
+        margin: 25px 0 0;
+        color: var(--hero-muted);
+        font-size: clamp(1rem, 1.35vw, 1.13rem);
+        line-height: 1.85;
+    }
+
+    .home-hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 13px;
+        margin-top: 32px;
+    }
+
+    .home-hero__button {
+        min-height: 52px;
+        padding: 13px 21px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font-size: .92rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+
+    .home-hero__button:hover { transform: translateY(-2px); }
+
+    .home-hero__button--primary {
+        color: #fff;
+        background: var(--hero-teal);
+        box-shadow: 0 9px 20px rgba(38, 117, 111, .18);
+    }
+
+    .home-hero__button--primary:hover { color: #fff; background: #1d625d; }
+
+    .home-hero__button--secondary {
+        color: var(--hero-ink);
+        border-color: #d5e1d9;
+        background: rgba(255, 253, 248, .72);
+    }
+
+    .home-hero__button--secondary:hover { color: var(--hero-ink); background: #fff; }
+
+    .home-hero__note {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 23px 0 0;
+        color: var(--hero-muted);
+        font-size: .83rem;
+    }
+
+    .home-hero__note i { color: var(--hero-teal); }
+
+    .home-hero__visual {
+        position: relative;
+        min-height: 440px;
+        display: grid;
+        place-items: center;
+        animation: hero-rise .85s .12s ease-out both;
+    }
+
+    .home-hero__orbit {
+        position: absolute;
+        width: min(100%, 460px);
+        aspect-ratio: 1;
+        border: 1px solid rgba(38, 117, 111, .15);
+        border-radius: 50%;
+    }
+
+    .home-hero__orbit::before, .home-hero__orbit::after {
+        position: absolute;
+        border: 1px solid rgba(38, 117, 111, .11);
+        border-radius: 50%;
+        content: '';
+    }
+
+    .home-hero__orbit::before { inset: 8%; }
+    .home-hero__orbit::after { inset: 17%; }
+
+    .hero-board {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 400px);
+        padding: 27px;
+        border: 1px solid rgba(255,255,255,.86);
+        border-radius: 18px;
+        background: rgba(255, 253, 248, .88);
+        box-shadow: 0 28px 70px rgba(31, 75, 68, .15);
+        transform: rotate(-2deg);
+    }
+
+    .hero-board__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .hero-board__label {
+        margin: 0;
+        color: var(--hero-muted);
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+
+    .hero-board__sparkle {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        color: #fff;
+        background: var(--hero-coral);
+        font-size: 1rem;
+    }
+
+    .hero-field {
+        min-height: 66px;
+        margin-top: 11px;
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        border: 1px solid #e8ece4;
+        border-radius: 11px;
+        background: #fff;
+    }
+
+    .hero-field__icon {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        color: var(--hero-teal);
+        background: #e8f3ed;
+    }
+
+    .hero-field:nth-of-type(3) .hero-field__icon { color: #a65c37; background: #fbefe4; }
+    .hero-field:nth-of-type(4) .hero-field__icon { color: #6e659a; background: #f0eef8; }
+
+    .hero-field__name { margin: 0; color: var(--hero-ink); font-size: .9rem; font-weight: 600; }
+    .hero-field__detail { margin: 2px 0 0; color: #7b8c85; font-size: .72rem; }
+
+    .hero-board__footer {
+        margin-top: 18px;
+        padding-top: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-top: 1px solid #e8ece4;
+        color: var(--hero-muted);
+        font-size: .75rem;
+    }
+
+    .hero-board__footer i { color: var(--hero-teal); }
+
+    .hero-float {
+        position: absolute;
+        z-index: 2;
+        padding: 12px 15px;
+        border: 1px solid rgba(255,255,255,.8);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 12px 30px rgba(31, 75, 68, .12);
+        color: var(--hero-ink);
+        font-size: .78rem;
+        font-weight: 600;
+    }
+
+    .hero-float--top { top: 9%; right: 1%; transform: rotate(3deg); }
+    .hero-float--bottom { bottom: 9%; left: 0; transform: rotate(-4deg); }
+    .hero-float i { margin-right: 7px; color: var(--hero-coral); }
+
+    @keyframes hero-rise {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 850px) {
+        .home-hero__inner {
+            min-height: auto;
+            grid-template-columns: 1fr;
+            gap: 22px;
+            padding-top: 72px;
+        }
+
+        .home-hero__copy { max-width: 680px; }
+        .home-hero__visual { min-height: 420px; }
+    }
+
+    @media (max-width: 520px) {
+        .home-hero__inner { padding: 55px 22px 70px; }
+        .home-hero h1 { font-size: clamp(2.5rem, 12vw, 3.5rem); }
+        .home-hero__description { margin-top: 19px; font-size: .97rem; }
+        .home-hero__actions { align-items: stretch; flex-direction: column; }
+        .home-hero__button { width: 100%; }
+        .home-hero__visual { min-height: 360px; }
+        .hero-board { padding: 20px; }
+        .hero-float--top { top: 2%; right: 0; }
+        .hero-float--bottom { bottom: 1%; left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .home-hero__copy, .home-hero__visual { animation: none; }
+        .home-hero__button { transition: none; }
+    }
+
+    .discipline-section {
+        padding: clamp(76px, 10vw, 124px) 24px clamp(82px, 10vw, 130px);
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        color: #173b3a;
+        background: #fffdf8;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .discipline-section__inner { width: min(1160px, 100%); margin: 0 auto; }
+
+    .discipline-section__heading {
+        max-width: none;
+        margin-bottom: 0;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 28px;
+    }
+
+    .discipline-section__eyebrow {
+        margin: 0 0 12px;
+        color: #b96349;
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+
+    .discipline-section h2 {
+        margin: 0;
+        color: #173b3a;
+        font-size: clamp(2rem, 4vw, 3.1rem);
+        font-weight: 600;
+        letter-spacing: -.05em;
+        line-height: 1.14;
+    }
+
+    .discipline-section__intro {
+        max-width: 760px;
+        margin: 15px 0 0;
+        color: #627873;
+        font-size: .98rem;
+        line-height: 1.8;
+    }
+
+    .discipline-section__all {
+        flex: 0 0 auto;
+        margin-bottom: 5px;
+        padding: 11px 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #26756f;
+        font-size: .9rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .discipline-section__all:hover { color: #1d625d; }
+
+    @keyframes discipline-enter {
+        from { opacity: .45; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+        .discipline-section { padding: 72px 22px 80px; }
+        .discipline-section__heading { align-items: start; flex-direction: column; gap: 12px; }
+    }
+
+    .buying-guide {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        padding: clamp(78px, 10vw, 126px) 24px;
+        color: #173b3a;
+        background: #f2f7f2;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .buying-guide__inner { width: min(1160px, 100%); margin: 0 auto; }
+
+    .buying-guide__heading { max-width: 700px; margin-bottom: 35px; }
+
+    .buying-guide__eyebrow {
+        margin: 0 0 12px;
+        color: #b96349;
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+
+    .buying-guide h2 {
+        margin: 0;
+        color: #173b3a;
+        font-size: clamp(2rem, 4vw, 3.1rem);
+        font-weight: 600;
+        letter-spacing: -.05em;
+        line-height: 1.14;
+    }
+
+    .buying-guide__intro { max-width: 590px; margin: 15px 0 0; color: #627873; font-size: .98rem; line-height: 1.8; }
+
+    .approval-reminder {
+        margin-bottom: 24px;
+        padding: 17px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        border: 1px solid #f0d1a4;
+        border-radius: 10px;
+        color: #694b2d;
+        background: #fff6e8;
+    }
+
+    .approval-reminder__icon {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: #fff;
+        background: #d8914b;
+    }
+
+    .approval-reminder p { margin: 0; font-size: .9rem; line-height: 1.65; }
+    .approval-reminder strong { color: #593b20; }
+
+    .buying-steps {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .buying-step {
+        min-height: 240px;
+        padding: 22px 20px;
+        border: 1px solid #e0e9e1;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .buying-step__number {
+        width: 38px;
+        height: 38px;
+        margin-bottom: 22px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        color: #26756f;
+        background: #eaf4ee;
+        font-size: .82rem;
+        font-weight: 700;
+    }
+
+    .buying-step:nth-child(2) .buying-step__number { color: #a65c37; background: #fbefe4; }
+    .buying-step:nth-child(3) .buying-step__number { color: #6e659a; background: #f0eef8; }
+    .buying-step:nth-child(4) .buying-step__number { color: #26756f; background: #eaf4ee; }
+
+    .buying-step h3 { margin: 0 0 9px; color: #173b3a; font-size: 1rem; font-weight: 600; }
+    .buying-step p { margin: 0; color: #627873; font-size: .86rem; line-height: 1.75; }
+
+    .payout-panel {
+        margin-top: 22px;
+        padding: clamp(22px, 4vw, 34px);
+        display: grid;
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+        align-items: center;
+        gap: 32px;
+        border-radius: 14px;
+        color: #fff;
+        background: #173b3a;
+    }
+
+    .payout-panel__copy .buying-guide__eyebrow { color: #ffd6a5; }
+    .payout-panel h3 { margin: 0; color: #fff; font-size: clamp(1.35rem, 2.4vw, 1.8rem); font-weight: 600; letter-spacing: -.03em; }
+    .payout-panel__copy p:last-child { margin: 10px 0 0; color: #d8e8e2; font-size: .88rem; line-height: 1.75; }
+
+    .payout-breakdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
+    .payout-share {
+        min-height: 115px;
+        padding: 17px 14px;
+        border: 1px solid rgba(255,255,255,.17);
+        border-radius: 10px;
+        background: rgba(255,255,255,.07);
+    }
+
+    .payout-share strong { display: block; margin-bottom: 9px; color: #ffd6a5; font-size: 1.6rem; font-weight: 600; line-height: 1; }
+    .payout-share span { display: block; color: #eef6f1; font-size: .78rem; line-height: 1.55; }
+
+    @supports (animation-timeline: view()) {
+        .buying-step {
+            animation: discipline-enter linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 30%;
+        }
+    }
+
+    @media (max-width: 900px) {
+        .buying-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .buying-step { min-height: 210px; }
+        .payout-panel { grid-template-columns: 1fr; gap: 22px; }
+    }
+
+    @media (max-width: 600px) {
+        .buying-guide { padding: 72px 22px 80px; }
+        .approval-reminder { align-items: flex-start; padding: 15px; }
+        .buying-steps { grid-template-columns: 1fr; gap: 10px; }
+        .buying-step { min-height: auto; padding: 19px; }
+        .buying-step__number { margin-bottom: 15px; }
+        .payout-breakdown { grid-template-columns: 1fr; }
+        .payout-share { min-height: auto; display: flex; align-items: center; gap: 14px; }
+        .payout-share strong { flex: 0 0 72px; margin: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .buying-step { animation: none; }
+    }
+
+    .people-section {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        padding: clamp(78px, 10vw, 126px) 24px;
+        color: #173b3a;
+        background: #fffdf8;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .people-section__inner { width: min(1160px, 100%); margin: 0 auto; }
+    .people-section__heading { max-width: 710px; margin: 0 auto 40px; text-align: center; }
+
+    .people-section__eyebrow {
+        margin: 0 0 12px;
+        color: #b96349;
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+
+    .people-section h2 {
+        margin: 0;
+        color: #173b3a;
+        font-size: clamp(2rem, 4vw, 3.1rem);
+        font-weight: 600;
+        letter-spacing: -.05em;
+        line-height: 1.14;
+    }
+
+    .people-section__intro { margin: 15px 0 0; color: #627873; font-size: .98rem; line-height: 1.8; }
+
+    .people-carousel { position: relative; }
+    .people-grid {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        padding: 4px 2px 14px;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        overscroll-behavior-inline: contain;
+    }
+    .people-grid::-webkit-scrollbar { display: none; }
+    .person-card { flex: 0 0 calc((100% - 32px) / 3); scroll-snap-align: start; }
+    .people-carousel__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 2px 13px; }
+    .people-carousel__hint { margin: 0; color: #71827d; font-size: .82rem; }
+    .people-carousel__buttons { display: flex; gap: 8px; }
+    .people-carousel__button {
+        width: 42px; height: 42px; display: grid; place-items: center;
+        border: 1px solid #dbe5dd; border-radius: 50%; color: #173b3a;
+        background: #fff; box-shadow: 0 4px 12px rgba(31,75,68,.07);
+        transition: color .2s, background .2s, border-color .2s, transform .2s;
+    }
+    .people-carousel__button:hover:not(:disabled) { transform: translateY(-2px); border-color: #26756f; color: #fff; background: #26756f; }
+    .people-carousel__button:disabled { opacity: .42; cursor: default; box-shadow: none; }
+    .people-carousel__button:focus-visible { outline: 3px solid rgba(38,117,111,.3); outline-offset: 3px; }
+
+    .person-card {
+        position: relative;
+        min-width: 0;
+        min-height: 156px;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr);
+        align-items: center;
+        gap: 17px;
+        overflow: hidden;
+        border: 1px solid #e4eae2;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #ffffff 0%, #fbfaf5 100%);
+        box-shadow: 0 5px 16px rgba(31, 75, 68, .035);
+        transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+
+    .person-card::after {
+        position: absolute;
+        top: -42px;
+        right: -37px;
+        width: 112px;
+        height: 112px;
+        border: 1px solid rgba(38, 117, 111, .08);
+        border-radius: 50%;
+        content: '';
+        pointer-events: none;
+    }
+
+    .person-card:hover {
+        transform: translateY(-3px);
+        border-color: #c5ddd3;
+        box-shadow: 0 14px 30px rgba(31, 75, 68, .1);
+    }
+
+    .person-card__portrait, .person-card__initials {
+        position: relative;
+        z-index: 1;
+        width: 76px;
+        height: 76px;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        border: 3px solid #fff;
+        border-radius: 18px;
+        background: #eaf4ee;
+        box-shadow: 0 3px 10px rgba(31, 75, 68, .12);
+        object-fit: cover;
+    }
+
+    .person-card__initials { color: #26756f; font-size: 1.35rem; font-weight: 600; }
+    .person-card__body { position: relative; z-index: 1; min-width: 0; }
+    .person-card__position { width: fit-content; max-width: 100%; margin: 0 0 7px; padding: 4px 9px; overflow: hidden; border-radius: 999px; color: #9c573d; background: #fbefe4; font-size: .67rem; font-weight: 700; letter-spacing: .055em; line-height: 1.4; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+    .person-card h3 { margin: 0 0 6px; color: #173b3a; font-size: 1.16rem; font-weight: 600; line-height: 1.25; }
+    .person-card__description { display: -webkit-box; margin: 0; overflow: hidden; color: #627873; font-size: .81rem; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+
+    .people-empty {
+        max-width: 650px;
+        margin: 0 auto;
+        padding: 30px;
+        border: 1px dashed #cbdad1;
+        border-radius: 13px;
+        color: #627873;
+        background: #f8faf6;
+        text-align: center;
+    }
+
+    .people-empty i { margin-bottom: 11px; color: #26756f; font-size: 1.3rem; }
+    .people-empty p { margin: 0; font-size: .9rem; line-height: 1.7; }
+
+    @supports (animation-timeline: view()) {
+        .person-card {
+            animation: discipline-enter linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 30%;
+        }
+    }
+
+    @media (max-width: 850px) { .person-card { flex-basis: calc((100% - 16px) / 2); } }
+
+    @media (max-width: 600px) {
+        .people-section { padding: 72px 22px 80px; }
+        .people-section__heading { margin-bottom: 27px; text-align: left; }
+        .people-grid { gap: 11px; margin-right: -22px; padding-right: 22px; }
+        .person-card { flex-basis: 88%; }
+        .person-card { min-height: 140px; padding: 17px; grid-template-columns: 66px minmax(0, 1fr); gap: 13px; }
+        .people-carousel__toolbar { margin-bottom: 10px; }
+        .people-carousel__hint { max-width: 175px; font-size: .75rem; line-height: 1.5; }
+        .people-carousel__button { width: 38px; height: 38px; }
+        .person-card__portrait, .person-card__initials { width: 66px; height: 66px; border-radius: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { .person-card { animation: none; transition: none; } }
+
+    .stories-section {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        padding: clamp(78px, 10vw, 126px) 24px;
+        color: #173b3a;
+        background: #f4f7f1;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .stories-section__inner { width: min(1040px, 100%); margin: 0 auto; }
+    .stories-section__heading { max-width: 690px; margin: 0 auto 38px; text-align: center; }
+    .stories-section__eyebrow { margin: 0 0 12px; color: #b96349; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+    .stories-section h2 {
+        margin: 0;
+        color: #173b3a;
+        font-size: clamp(2rem, 4vw, 3.1rem);
+        font-weight: 600;
+        letter-spacing: -.05em;
+        line-height: 1.14;
+    }
+
+    .stories-section__intro { margin: 15px 0 0; color: #627873; font-size: .98rem; line-height: 1.8; }
+    .stories-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 15px; }
+
+    .story-card {
+        position: relative;
+        padding: 22px;
+        border: 1px solid #e4eae2;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 5px 16px rgba(31, 75, 68, .035);
+        transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+
+    .story-card:hover { transform: translateY(-3px); border-color: #c5ddd3; box-shadow: 0 14px 30px rgba(31, 75, 68, .09); }
+    .story-card__mark { margin-bottom: 10px; color: #df8b6c; font-size: 1.15rem; }
+    .story-card__quote { margin: 0 0 18px; color: #36514d; font-size: .91rem; line-height: 1.8; }
+
+    .story-card__author {
+        padding-top: 14px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        border-top: 1px solid #edf0e9;
+    }
+
+    .story-card__portrait, .story-card__initials {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: #26756f;
+        background: #eaf4ee;
+        object-fit: cover;
+    }
+
+    .story-card__initials { font-size: .9rem; font-weight: 700; }
+    .story-card__name { margin: 0; color: #173b3a; font-size: .87rem; font-weight: 600; }
+    .story-card__school { margin: 3px 0 0; color: #758781; font-size: .76rem; line-height: 1.45; }
+
+    .stories-empty {
+        max-width: 650px;
+        margin: 0 auto;
+        padding: 28px;
+        border: 1px dashed #cbdad1;
+        border-radius: 13px;
+        color: #627873;
+        background: rgba(255,255,255,.7);
+        text-align: center;
+    }
+
+    .stories-empty i { margin-bottom: 10px; color: #26756f; font-size: 1.2rem; }
+    .stories-empty p { margin: 0; font-size: .9rem; line-height: 1.7; }
+
+    @supports (animation-timeline: view()) {
+        .story-card {
+            animation: discipline-enter linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 30%;
+        }
+    }
+
+    @media (max-width: 650px) {
+        .stories-section { padding: 72px 22px 80px; }
+        .stories-section__heading { margin-bottom: 27px; text-align: left; }
+        .stories-grid { grid-template-columns: 1fr; gap: 11px; }
+        .story-card { padding: 19px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { .story-card { animation: none; transition: none; } }
+
+    .home-cta {
+        position: relative;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        padding: 64px 24px;
+        overflow: hidden;
+        color: #fff;
+        background: #173b3a;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .home-cta::before, .home-cta::after {
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 50%;
+        content: '';
+        pointer-events: none;
+    }
+
+    .home-cta::before { top: -180px; left: -70px; box-shadow: 0 0 0 26px rgba(255,255,255,.035), 0 0 0 54px rgba(255,255,255,.025); }
+    .home-cta::after { right: -140px; bottom: -210px; width: 380px; height: 380px; border-color: rgba(255,214,165,.22); box-shadow: 0 0 0 34px rgba(255,214,165,.035); }
+
+    .home-cta__inner {
+        position: relative;
+        z-index: 1;
+        width: min(1080px, 100%);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 38px;
+    }
+
+    .home-cta__copy { max-width: 650px; }
+    .home-cta__eyebrow { margin: 0 0 10px; color: #ffd6a5; font-size: .73rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .home-cta h2 { margin: 0; color: #fff; font-size: clamp(1.8rem, 3.4vw, 2.65rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.18; }
+    .home-cta__description { margin: 12px 0 0; color: #d8e8e2; font-size: .92rem; line-height: 1.7; }
+
+    .home-cta__actions { flex: 0 0 auto; display: flex; flex-direction: column; gap: 10px; }
+
+    .home-cta__button {
+        min-width: 190px;
+        min-height: 48px;
+        padding: 12px 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font-size: .86rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform .2s ease, background-color .2s ease;
+    }
+
+    .home-cta__button:hover { transform: translateY(-2px); }
+    .home-cta__button--primary { color: #173b3a; background: #ffd6a5; }
+    .home-cta__button--primary:hover { color: #173b3a; background: #ffe3c0; }
+    .home-cta__button--secondary { color: #fff; border-color: rgba(255,255,255,.35); background: transparent; }
+    .home-cta__button--secondary:hover { color: #fff; background: rgba(255,255,255,.08); }
+
+    @media (max-width: 720px) {
+        .home-cta { padding: 54px 22px; }
+        .home-cta__inner { align-items: flex-start; flex-direction: column; gap: 24px; }
+        .home-cta__actions { width: 100%; flex-direction: row; flex-wrap: wrap; }
+        .home-cta__button { flex: 1 1 180px; }
+    }
+
+    @supports (animation-timeline: view()) {
+        .home-hero__copy,
+        .home-hero__visual,
+        .discipline-section__heading,
+        .buying-guide__heading,
+        .approval-reminder,
+        .buying-step,
+        .payout-panel,
+        .people-section__heading,
+        .person-card,
+        .stories-section__heading,
+        .story-card,
+        .home-cta__inner {
+            animation: page-scroll-reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 28%;
+        }
+    }
+
+    @keyframes page-scroll-reveal {
+        from { opacity: .5; translate: 0 22px; }
+        to { opacity: 1; translate: 0 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .home-cta__button { transition: none; }
+        .home-hero__copy,
+        .home-hero__visual,
+        .discipline-section__heading,
+        .buying-guide__heading,
+        .approval-reminder,
+        .buying-step,
+        .payout-panel,
+        .people-section__heading,
+        .person-card,
+        .stories-section__heading,
+        .story-card,
+        .home-cta__inner { animation: none; }
+    }
+</style>
+
+<main class="home-hero">
+    <div class="home-hero__inner">
+        <div class="home-hero__copy">
+            <p class="home-hero__eyebrow">Your project journey starts here</p>
+            <h1 id="home-hero-title">Find a project that fits <span>your field.</span></h1>
+            <p class="home-hero__description">
+                Explore student projects across every discipline, from nursing and engineering to business and technology.
+                Find a useful starting point and connect with the person who knows the work.
+            </p>
+            <div class="home-hero__actions">
+                <a class="home-hero__button home-hero__button--primary" href="{% url 'project_page' %}">
+                    Explore projects 
+                </a>
+                <a class="home-hero__button home-hero__button--secondary" href="{% url 'auth' %}">
+                    Join the community
+                </a>
+            </div>
+            <p class="home-hero__note"><i class="fas fa-circle-check" aria-hidden="true"></i> Remember to get your supervisor’s approval before purchasing.</p>
+        </div>
+
+        <div class="home-hero__visual" aria-hidden="true">
+            <div class="home-hero__orbit"></div>
+            <div class="hero-float hero-float--top"><i class="fas fa-compass"></i> All fields welcome</div>
+            <div class="hero-board">
+                <div class="hero-board__top">
+                    <p class="hero-board__label">Ideas across disciplines</p>
+                    <span class="hero-board__sparkle"><i class="fas fa-sparkles"></i></span>
+                </div>
+                <div class="hero-field">
+                    <span class="hero-field__icon"><i class="fas fa-heart-pulse"></i></span>
+                    <div><p class="hero-field__name">Health &amp; Nursing</p><p class="hero-field__detail">Care, research, and practice</p></div>
+                </div>
+                <div class="hero-field">
+                    <span class="hero-field__icon"><i class="fas fa-compass-drafting"></i></span>
+                    <div><p class="hero-field__name">Engineering</p><p class="hero-field__detail">Civil, energy, and beyond</p></div>
+                </div>
+                <div class="hero-field">
+                    <span class="hero-field__icon"><i class="fas fa-chart-line"></i></span>
+                    <div><p class="hero-field__name">Business &amp; Technology</p><p class="hero-field__detail">Ideas built for the real world</p></div>
+                </div>
+                <div class="hero-board__footer"><i class="fas fa-book-open"></i> A starting point for your own work</div>
+            </div>
+            <div class="hero-float hero-float--bottom"><i class="fas fa-lightbulb"></i> Learn with owner support</div>
+        </div>
+    </div>
+</main>
+
+<section class="discipline-section" aria-labelledby="discipline-title">
+    <div class="discipline-section__inner">
+        <div class="discipline-section__heading">
+            <div>
+                <p class="discipline-section__eyebrow">A place for every discipline</p>
+                <h2 id="discipline-title">Your course. Your kind of project.</h2>
+                <p class="discipline-section__intro">Find project topics and materials from across every field of study not only IT related topics. Browse academic work in areas such as Nursing, Civil Engineering, Petroleum Engineering, Business, and more. Review each project to see if it fits your course, and confirm your supervisor has approved the topic before purchasing.</p>
+            </div>
+            <a class="discipline-section__all" href="{% url 'project_page' %}">Browse all projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </div>
+</section>
+
+<section class="buying-guide" aria-labelledby="buying-guide-title">
+    <div class="buying-guide__inner">
+        <div class="buying-guide__heading">
+            <p class="buying-guide__eyebrow">A clear path from browse to support</p>
+            <h2 id="buying-guide-title">Know what to expect at every step.</h2>
+            <p class="buying-guide__intro">Take a moment to check the fit, agree on what support you need, and keep communication open throughout your project journey.</p>
+        </div>
+
+        <div class="approval-reminder">
+            <span class="approval-reminder__icon" aria-hidden="true"><i class="fas fa-user-check"></i></span>
+            <p><strong>Before you purchase:</strong> make sure your project topic has been accepted by your supervisor. This helps you choose work that fits your course requirements.</p>
+        </div>
+
+        <div class="buying-steps">
+            <article class="buying-step">
+                <span class="buying-step__number">01</span>
+                <h3>Explore your options</h3>
+                <p>Browse projects in your course and read each description carefully to understand what is included.</p>
+            </article>
+            <article class="buying-step">
+                <span class="buying-step__number">02</span>
+                <h3>Confirm your topic</h3>
+                <p>Share the project topic with your supervisor and get their approval before you make a purchase.</p>
+            </article>
+            <article class="buying-step">
+                <span class="buying-step__number">03</span>
+                <h3>Work with the owner</h3>
+                <p>After purchase, stay in touch with the project owner and ask for help as you work through the project.</p>
+            </article>
+            <article class="buying-step">
+                <span class="buying-step__number">04</span>
+                <h3>Speak up early</h3>
+                <p>If something goes wrong, report the issue as soon as possible so the support team can take appropriate action.</p>
+            </article>
+        </div>
+
+        <div class="payout-panel" aria-label="How the purchase price is shared">
+            <div class="payout-panel__copy">
+                <p class="buying-guide__eyebrow">A transparent split</p>
+                <h3>Where your payment goes</h3>
+                <p>For every purchase, 85% goes to the project owner and 15% supports the platform.</p>
+            </div>
+            <div class="payout-breakdown">
+                <div class="payout-share"><strong>50%</strong><span>To the owner one day after purchase</span></div>
+                <div class="payout-share"><strong>35%</strong><span>To the owner when you’re satisfied with their support</span></div>
+                <div class="payout-share"><strong>15%</strong><span>Platform share from the total purchase price</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="people-section" aria-labelledby="people-section-title">
+    <div class="people-section__inner">
+        <div class="people-section__heading">
+            <p class="people-section__eyebrow">Guidance from experience</p>
+            <h2 id="people-section-title">Meet people who know the journey.</h2>
+            <p class="people-section__intro">Get to know experienced people from different fields and the work they do today.</p>
+        </div>
+
+        {% if experienced_people %}
+        <div class="people-carousel" data-people-carousel>
+            <div class="people-carousel__toolbar">
+                <p class="people-carousel__hint">Swipe, scroll, or use the arrows to meet everyone.</p>
+                <div class="people-carousel__buttons">
+                    <button class="people-carousel__button" type="button" data-people-previous aria-label="Show previous people">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    </button>
+                    <button class="people-carousel__button" type="button" data-people-next aria-label="Show more people">
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="people-grid" data-people-track role="region" aria-label="Experienced people" aria-roledescription="carousel" tabindex="0">
+                {% for person in experienced_people %}
+                <article class="person-card" role="group" aria-roledescription="slide" aria-label="{{ forloop.counter }} of {{ experienced_people|length }}">
+                    {% if person.image %}
+                    <img class="person-card__portrait" src="{{ person.image.url }}" alt="Photo of {{ person.name }}" loading="lazy">
+                    {% else %}
+                    <div class="person-card__initials" aria-hidden="true">{{ person.name|first|upper }}</div>
+                    {% endif %}
+                    <div class="person-card__body">
+                        <p class="person-card__position" title="{{ person.current_position }}">{{ person.current_position }}</p>
+                        <h3>{{ person.name }}</h3>
+                        <p class="person-card__description">{{ person.description }}</p>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+        {% else %}
+        <div class="people-empty">
+            <i class="fas fa-people-group" aria-hidden="true"></i>
+            <p>We’re preparing this collection of experienced voices. Please check back soon.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-people-carousel]").forEach((carousel) => {
+        const track = carousel.querySelector("[data-people-track]");
+        const previous = carousel.querySelector("[data-people-previous]");
+        const next = carousel.querySelector("[data-people-next]");
+        const updateButtons = () => {
+            previous.disabled = track.scrollLeft <= 1;
+            next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+        };
+        const move = (direction) => {
+            const card = track.querySelector(".person-card");
+            if (!card) return;
+            const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+            track.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: "smooth" });
+        };
+
+        previous.addEventListener("click", () => move(-1));
+        next.addEventListener("click", () => move(1));
+        track.addEventListener("scroll", updateButtons, { passive: true });
+        track.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowLeft") move(-1);
+            if (event.key === "ArrowRight") move(1);
+        });
+        window.addEventListener("resize", updateButtons);
+        updateButtons();
+    });
+});
+</script>
+
+<section class="stories-section" aria-labelledby="stories-section-title">
+    <div class="stories-section__inner">
+        <div class="stories-section__heading">
+            <p class="stories-section__eyebrow">Notes from students</p>
+            <h2 id="stories-section-title">A little perspective from the people who’ve been here.</h2>
+            <p class="stories-section__intro">Read how students from different schools experienced the platform and the support they received.</p>
+        </div>
+
+        {% if student_testimonials %}
+        <div class="stories-grid">
+            {% for testimonial in student_testimonials %}
+            <article class="story-card">
+                <i class="story-card__mark fas fa-quote-left" aria-hidden="true"></i>
+                <blockquote class="story-card__quote">{{ testimonial.description }}</blockquote>
+                <div class="story-card__author">
+                    {% if testimonial.image %}
+                    <img class="story-card__portrait" src="{{ testimonial.image.url }}" alt="Photo of {{ testimonial.name }}" loading="lazy">
+                    {% else %}
+                    <span class="story-card__initials" aria-hidden="true">{{ testimonial.name|first|upper }}</span>
+                    {% endif %}
+                    <div>
+                        <p class="story-card__name">{{ testimonial.name }}</p>
+                        <p class="story-card__school">{{ testimonial.school }}</p>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="stories-empty">
+            <i class="fas fa-comment-dots" aria-hidden="true"></i>
+            <p>Student stories will appear here as they’re added. Check back soon.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="home-cta" aria-labelledby="home-cta-title">
+    <div class="home-cta__inner">
+        <div class="home-cta__copy">
+            <p class="home-cta__eyebrow">Take your next step</p>
+            <h2 id="home-cta-title">A good starting point can change your whole project journey.</h2>
+            <p class="home-cta__description">Explore work from students across many fields, and find the guidance to keep moving forward.</p>
+        </div>
+        <div class="home-cta__actions">
+            <a class="home-cta__button home-cta__button--primary" href="{% url 'project_page' %}">Browse projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="home-cta__button home-cta__button--secondary" href="{% url 'auth' %}">Join the platform</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

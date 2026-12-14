@@ -1,0 +1,19 @@
+# Django application
+Django==5.2.3
+django-allauth==65.23.1
+django-auditlog==3.2.1
+python-dotenv==1.1.0
+
+# Background jobs and Redis cache/broker
+celery==5.5.3
+redis==6.2.0
+
+# PostgreSQL (the default database backend)
+psycopg[binary]>=3.2,<4
+
+# Application features
+Pillow==11.2.1
+requests==2.32.4
+pypdf==5.6.0
+reportlab==4.4.1
+xhtml2pdf==0.2.29

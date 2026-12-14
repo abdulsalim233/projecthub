@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Receipt verification | ProjectHub{% endblock %}
+
+{% block content %}
+<style>
+    .receipt-check { max-width: 720px; margin: 34px auto 60px; padding: clamp(22px, 5vw, 38px); border: 1px solid #e2eae3; border-radius: 13px; background: #fff; box-shadow: 0 5px 20px rgba(23,59,58,.05); color: #173b3a; font-family: 'Poppins', sans-serif; }
+    .receipt-check__status { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 15px; padding: 7px 10px; border-radius: 6px; color: #176052; background: #eaf4ee; font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .receipt-check__status--invalid { color: #9c3f37; background: #faece9; }
+    .receipt-check h1 { margin: 0; color: #173b3a; font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 600; letter-spacing: -.04em; }
+    .receipt-check__intro { margin: 10px 0 22px; color: #627873; font-size: .91rem; line-height: 1.7; }
+    .receipt-check__details { margin: 0; border-top: 1px solid #e7ede7; }
+    .receipt-check__details div { padding: 12px 0; display: grid; grid-template-columns: minmax(130px, .7fr) minmax(0, 1.3fr); gap: 14px; border-bottom: 1px solid #e7ede7; }
+    .receipt-check__details dt { color: #788a83; font-size: .78rem; font-weight: 600; }
+    .receipt-check__details dd { margin: 0; color: #294640; font-size: .87rem; font-weight: 500; overflow-wrap: anywhere; }
+    .receipt-check__note { margin: 18px 0 0; padding: 13px 15px; border-left: 3px solid #26756f; color: #5c7069; background: #f4f8f4; font-size: .82rem; line-height: 1.65; }
+    .receipt-check__home { display: inline-block; margin-top: 21px; color: #26756f; font-size: .86rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 480px) { .receipt-check { margin: 20px auto 40px; } .receipt-check__details div { grid-template-columns: 1fr; gap: 3px; } }
+</style>
+
+<main class="receipt-check">
+    {% if verified %}
+    <p class="receipt-check__status"><i class="fas fa-shield-check" aria-hidden="true"></i> Verified payment record</p>
+    <h1>This payment is recorded by ProjectHub.</h1>
+    <p class="receipt-check__intro">Compare these server-verified details with the receipt. If the project, amount, transaction reference, or date printed on the document differs, treat the document as altered.</p>
+    <dl class="receipt-check__details">
+        <div><dt>Project</dt><dd>{{ payment.project.name }}</dd></div>
+        <div><dt>Amount paid</dt><dd>GHS {{ payment.amount }}</dd></div>
+        <div><dt>Transaction reference</dt><dd>{{ payment.transaction_id }}</dd></div>
+        <div><dt>Payment date</dt><dd>{{ payment.payment_date|date:"M j, Y, g:i A" }}</dd></div>
+    </dl>
+    <p class="receipt-check__note">This verifies the payment record and receipt code against ProjectHub’s server. It does not certify the academic work itself.</p>
+    {% else %}
+    <p class="receipt-check__status receipt-check__status--invalid"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Could not verify</p>
+    <h1>This receipt code is not valid.</h1>
+    <p class="receipt-check__intro">No completed payment matched this receipt code. Check the link or contact ProjectHub support before relying on the document.</p>
+    {% endif %}
+    <a class="receipt-check__home" href="{% url 'project_page' %}">Return to projects</a>
+</main>
+{% endblock %}
